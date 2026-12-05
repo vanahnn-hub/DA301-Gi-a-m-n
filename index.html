@@ -535,6 +535,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #work .eda-notes-list{padding-inline-start:1.45rem;margin-block:.9rem .55rem;list-style:disc}
 #work .eda-notes-list>li+li{margin-block-start:.65rem}
 #work .eda-notes-list>li::marker{color:#23717c}
+
+#home .hero{border:1px solid #faffff;border-radius:clamp(20px,3vw,42px)}
+@keyframes sv-scene-sway{
+  0%,100%{rotate:-2deg;translate:0 0}
+  50%{rotate:2deg;translate:0 -10px}
+}
+@keyframes sv-object-float{
+  0%,100%{translate:0 0;rotate:0deg}
+  50%{translate:var(--drift,8px) var(--lift,-16px);rotate:var(--tilt,7deg)}
+}
+@keyframes sv-orbit-sway{
+  0%,100%{rotate:0deg}
+  50%{rotate:var(--tilt,7deg)}
+}
+@media(prefers-reduced-motion:no-preference){
+  #home .art{animation:sv-scene-sway 12s ease-in-out infinite}
+  #home .art .orbit{animation:sv-orbit-sway 10s ease-in-out infinite}
+  #home .art .inner{--tilt:-9deg;animation-delay:-3s}
+  #home .art .gold{--tilt:14deg;animation-duration:7s}
+  #home .art :is(.ball,.gem,.tube){animation:sv-object-float var(--float-time,6s) ease-in-out var(--float-delay,0s) infinite}
+  #home .art .b1{--float-delay:-2s;--lift:-24px}
+  #home .art .b2{--drift:-12px;--float-time:8s}
+  #home .art .b3{--drift:13px;--float-delay:-4s}
+  #home .art .b4{--float-time:9s;--float-delay:-5s}
+  #home .art .b5{--lift:-10px;--float-time:4.5s}
+  #home .art .g1{--tilt:14deg;--float-delay:-1.5s}
+  #home .art .g2{--lift:-8px;--tilt:-15deg;--float-delay:-4s}
+  #home .art .g3{--tilt:18deg;--float-time:8s;--float-delay:-3s}
+  #home .art .tube{--drift:-10px;--tilt:-12deg;--float-time:7s}
+}
 </style>
 <body><section id="home"><div class="hero"><div class="art" aria-hidden="true"><i class="orbit outer"></i><i class="orbit inner"></i><i class="orbit gold"></i><i class="ball b1"></i><i class="ball b2"></i><i class="ball b3"></i><i class="ball b4"></i><i class="ball b5"></i><i class="gem g1"></i><i class="gem g2"></i><i class="gem g3"></i><i class="tube"></i></div><header><a href="#home" class="logo">✦ &nbsp; SẮC VIỆT<span> ANALYTICS</span></a><nav><a href="#data">Dữ liệu</a><a href="#quality">Quy trình</a><a href="#report">Báo cáo</a></nav><a class="ghost" href="#data">Vào Agent</a></header><div class="hero-copy"><div class="eyebrow">DA301 / PHÂN TÍCH BÁN LẺ</div><h1>Hiểu từng<br>đợt giảm giá.</h1><p>Khám phá cách nhóm hàng và kênh bán làm thay đổi lợi nhuận gộp của Sắc Việt giữa quý III và quý IV.</p><a class="cta" href="#data">Bắt đầu phân tích</a></div><footer>QUÝ III & QUÝ IV · 2025</footer></div></section>
 <div id="work" hidden>
