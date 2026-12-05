@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sắc Việt Analytics Agent — DA301 Đề 06</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">SV</div>
+        <div>
+          <div class="brand-title">Sắc Việt Analytics</div>
+          <div class="brand-sub">DA301 • Đề 06 • Agentic BI</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-tab="overview">
+          <span class="nav-icon">◈</span>
+          <span>Tổng quan & Điều phối</span>
+        </button>
+        <button class="nav-item" data-tab="skill1">
+          <span class="nav-icon">①</span>
+          <span>Skill 1 · Chuẩn bị dữ liệu</span>
+        </button>
+        <button class="nav-item" data-tab="skill2">
+          <span class="nav-icon">②</span>
+          <span>Skill 2 · Khám phá (EDA)</span>
+        </button>
+        <button class="nav-item" data-tab="skill3">
+          <span class="nav-icon">③</span>
+          <span>Skill 3 · Tính KPI & Đối soát</span>
+        </button>
+        <button class="nav-item" data-tab="skill4">
+          <span class="nav-icon">④</span>
+          <span>Skill 4 · Chẩn đoán Q3–Q4</span>
+        </button>
+        <button class="nav-item" data-tab="approval">
+          <span class="nav-icon">✓</span>
+          <span>Phê duyệt & Xuất báo cáo</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="run-meta">
+          <div class="meta-label">RUN ID HIỆN TẠI</div>
+          <div class="meta-val mono" id="sidebarRunId">—</div>
+        </div>
+        <div class="run-meta">
+          <div class="meta-label">TRẠNG THÁI DUYỆT</div>
+          <div id="sidebarApprovalBadge"><span class="badge badge-amber">Chờ duyệt</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="pageTitle">Tổng quan & Điều phối Pipeline</h1>
+          <p class="page-subtitle" id="pageSubtitle">Chuỗi thời trang Sắc Việt (dữ liệu giả lập Đề 06) — Quy trình 4 Skills + Kiểm soát chất lượng & Phê duyệt quản trị</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="btnReplay">↻ Chạy thử Replay (×2)</button>
+          <button class="btn btn-primary" id="btnRerun">▶ Chạy lại Pipeline</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="card">
+          <div class="card-header">
+            <h2>Luồng thực thi Agentic Analytics (End-to-End)</h2>
+            <span class="mono muted" id="executedAtLabel"></span>
+          </div>
+          <div class="stepper" id="pipelineStepper"></div>
+        </div>
+
+        <div class="kpi-grid-4" id="overviewKpis"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Benchmark 2 lần chạy trên cùng dữ liệu</h2>
+              <span class="badge badge-green" id="benchMatchBadge">100% Khớp</span>
+            </div>
+            <div id="benchmarkBody"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Một lỗi thật đã sửa (Trước / Sau)</h2>
+              <span class="badge badge-blue">BUG-01</span>
+            </div>
+            <div id="bugFixBody"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Bộ kiểm thử tự động (Skill 1 & Skill 3 Unit Tests)</h2>
+            <span class="badge badge-green" id="testsSummaryBadge">—</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="unitTestsTable"></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Kiểm tra toàn vẹn dữ liệu gốc (SHA-256 Manifest)</h2>
+            <span class="badge badge-green" id="manifestBadge">—</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="manifestTable"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SKILL 1 -->
+      <section class="tab-panel" id="tab-skill1">
+        <div class="reconcile-banner" id="s1ReconcileBanner"></div>
+
+        <div class="kpi-grid-4" id="s1MetricCards"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Phân bổ lý do cách ly (Quarantine)</h2>
+              <span class="muted">2,880 dòng lỗi</span>
+            </div>
+            <div id="s1QuarChart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Chuẩn hóa, Sự kiện & Ngoại lai hợp lệ</h2>
+              <span class="badge badge-green">Không tự xóa ngoại lai</span>
+            </div>
+            <div id="s1AuditSummary"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Hồ sơ hóa 6 chiều chất lượng dữ liệu</h2>
+          </div>
+          <div class="grid-3" id="s1SixDims"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Kiểm thử chạy lại (Replay Batch 01/2026 — Chạy 2 lần)</h2>
+            <span class="badge badge-green" id="s1ReplayBadge">—</span>
+          </div>
+          <div id="s1ReplayBox"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Tra cứu nhật ký lỗi & bản ghi lặp (Truy vết nguồn)</h2>
+            <div class="inline-controls">
+              <select id="s1ExplorerMode" class="input-ctrl">
+                <option value="quarantine">Quarantine (dòng cách ly)</option>
+                <option value="duplicates">Duplicates (bản ghi lặp)</option>
+              </select>
+              <select id="s1ReasonFilter" class="input-ctrl">
+                <option value="ALL">Tất cả lý do lỗi</option>
+              </select>
+              <input id="s1SearchInput" class="input-ctrl" placeholder="Tìm mã GD, SKU, cửa hàng..." />
+            </div>
+          </div>
+          <div class="muted small-mb" id="s1ExplorerCount"></div>
+          <div class="table-wrap">
+            <table class="data-table" id="s1ExplorerTable"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SKILL 2 (EDA) -->
+      <section class="tab-panel" id="tab-skill2">
+        <div class="card filter-card">
+          <div class="filter-bar">
+            <div class="filter-group">
+              <label>Quý</label>
+              <select id="edaQuarter" class="input-ctrl">
+                <option value="ALL">Toàn năm 2025</option>
+                <option value="2025Q1">2025 Q1</option>
+                <option value="2025Q2">2025 Q2</option>
+                <option value="2025Q3">2025 Q3</option>
+                <option value="2025Q4">2025 Q4</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Kênh bán</label>
+              <select id="edaChannel" class="input-ctrl">
+                <option value="ALL">Tất cả kênh</option>
+                <option value="STORE">STORE</option>
+                <option value="WEB">WEB</option>
+                <option value="LIVE">LIVE</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Nhóm hàng</label>
+              <select id="edaCategory" class="input-ctrl">
+                <option value="ALL">Tất cả nhóm hàng</option>
+                <option value="TOP">TOP</option>
+                <option value="BOTTOM">BOTTOM</option>
+                <option value="DRESS">DRESS</option>
+                <option value="ACCESSORY">ACCESSORY</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Vùng miền</label>
+              <select id="edaRegion" class="input-ctrl">
+                <option value="ALL">Tất cả vùng</option>
+                <option value="BAC">MIỀN BẮC</option>
+                <option value="TRUNG">MIỀN TRUNG</option>
+                <option value="NAM">MIỀN NAM</option>
+              </select>
+            </div>
+            <button class="btn btn-secondary" id="btnResetEda">Đặt lại lọc</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid-4" id="edaStatCards"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Diễn giải thống kê mô tả (Doanh thu / giao dịch COMPLETED)</h2>
+            <span class="mono muted" id="edaScopeNote"></span>
+          </div>
+          <div id="edaInterpretations" class="prose-list"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>1. Histogram Doanh thu / giao dịch (VNĐ)</h2>
+              <span class="muted" id="histMeta"></span>
+            </div>
+            <div class="chart-box" id="chartHistogram"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>2. Xu hướng Doanh thu & Lợi nhuận gộp theo tháng</h2>
+              <span class="muted">Đơn vị: Tỷ VNĐ</span>
+            </div>
+            <div class="chart-box" id="chartMonthly"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>3. Doanh thu & Biên gộp theo Nhóm hàng</h2>
+              <span class="muted">Đơn vị: Tỷ VNĐ & %</span>
+            </div>
+            <div class="chart-box" id="chartCategory"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>4. Scatter Tuổi BST (ngày) vs Chiết khấu (%)</h2>
+              <span class="muted" id="scatterMeta"></span>
+            </div>
+            <div class="chart-box" id="chartScatter"></div>
+            <div class="tiny-note" id="scatterDisclosure"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Tương quan Spearman vs Pearson (Tuổi BST – Giảm giá) & Phân tầng</h2>
+            <span class="badge badge-blue" id="corrBadge">—</span>
+          </div>
+          <div id="corrSummary"></div>
+          <div class="grid-2 mt-16">
+            <div>
+              <h3 class="sub-h3">Phân tầng theo Nhóm hàng (Category)</h3>
+              <table class="data-table" id="stratCatTable"></table>
+            </div>
+            <div>
+              <h3 class="sub-h3">Phân tầng theo Kênh bán (Channel)</h3>
+              <table class="data-table" id="stratChTable"></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Kiểm tra ngoại lai Doanh thu (Hàng rào Q3 + 1.5×IQR)</h2>
+            <span class="badge badge-green" id="outlierBadge">—</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="outliersTable"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SKILL 3 (KPI) -->
+      <section class="tab-panel" id="tab-skill3">
+        <div class="reconcile-banner" id="s3AuditBanner"></div>
+
+        <div class="kpi-grid-3" id="s3KpiCards"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Hiệu suất theo Quý (2025 Q1 – Q4)</h2>
+            <span class="muted">Cộng tử số & mẫu số trước khi chia tỷ lệ</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="s3QuarterTable"></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Bảng định nghĩa & giải thích 6 KPI (`kpi_definitions.csv`)</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="s3DefsTable"></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>KPI chi tiết cấp Tháng × Cửa hàng (360 dòng)</h2>
+            <div class="inline-controls">
+              <select id="s3QuarterFilter" class="input-ctrl">
+                <option value="ALL">Tất cả quý</option>
+                <option value="2025Q1">2025 Q1</option>
+                <option value="2025Q2">2025 Q2</option>
+                <option value="2025Q3">2025 Q3</option>
+                <option value="2025Q4">2025 Q4</option>
+              </select>
+              <select id="s3RegionFilter" class="input-ctrl">
+                <option value="ALL">Tất cả vùng</option>
+                <option value="BAC">BAC</option>
+                <option value="TRUNG">TRUNG</option>
+                <option value="NAM">NAM</option>
+              </select>
+              <input id="s3SearchStore" class="input-ctrl" placeholder="Tìm U001, 2025-12..." />
+            </div>
+          </div>
+          <div class="muted small-mb" id="s3MsCount"></div>
+          <div class="table-wrap max-h-420">
+            <table class="data-table" id="s3MonthStoreTable"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SKILL 4 (PROFIT DIAGNOSTICS) -->
+      <section class="tab-panel" id="tab-skill4">
+        <div class="reconcile-banner" id="s4ReconcileBanner"></div>
+
+        <div class="kpi-grid-4" id="s4HeadlineCards"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Phân rã Δ Lợi nhuận gộp theo Nhóm hàng</h2>
+              <span class="badge badge-green">Khớp 0 VNĐ</span>
+            </div>
+            <div class="chart-box" id="chartBridgeCat"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Phân rã Δ Lợi nhuận gộp theo Kênh bán</h2>
+              <span class="badge badge-green">Khớp 0 VNĐ</span>
+            </div>
+            <div class="chart-box" id="chartBridgeCh"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Cầu nối yếu tố Price – Volume – Mix (Q3 → Q4/2025)</h2>
+            <span class="badge badge-blue">Khớp 100% Δg</span>
+          </div>
+          <div class="chart-box tall" id="chartPvm"></div>
+          <div class="tiny-note" id="pvmOrderNote"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h2>Chi tiết theo Nhóm hàng (Category)</h2></div>
+            <div class="table-wrap"><table class="data-table" id="s4CatTable"></table></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2>Chi tiết theo Kênh bán (Channel)</h2></div>
+            <div class="table-wrap"><table class="data-table" id="s4ChTable"></table></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Khoan sâu 12 tổ hợp Nhóm hàng × Kênh bán</h2>
+            <span class="muted">Xếp hạng theo |Δ Lợi nhuận gộp| giảm dần</span>
+          </div>
+          <div class="table-wrap"><table class="data-table" id="s4CellTable"></table></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>So sánh phân nhóm tuổi bộ sưu tập (≤90 ngày vs >90 ngày) & Kiểm định Giả thuyết</h2>
+          </div>
+          <div class="table-wrap small-mb"><table class="data-table" id="s4CohortTable"></table></div>
+          <div class="grid-2 mt-16" id="s4HypothesisCards"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>3 Nhận định cốt lõi (Khung F-C-A-I) & Hành động khuyến nghị</h2>
+            <span class="badge badge-amber">Bản nháp chờ duyệt</span>
+          </div>
+          <div id="s4InsightsBox"></div>
+          <h3 class="sub-h3 mt-20">Kế hoạch hành động đề xuất (4 mục bắt buộc)</h3>
+          <div id="s4ActionsBox"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: APPROVAL & REPORT -->
+      <section class="tab-panel" id="tab-approval">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Cổng phê duyệt quản trị (Human-in-the-Loop)</h2>
+              <span id="appCurrentBadge"></span>
+            </div>
+            <form id="approvalForm" class="form-stack">
+              <div class="form-field">
+                <label>Họ tên người duyệt *</label>
+                <input type="text" id="reviewerName" class="input-ctrl" placeholder="VD: Nguyễn Minh Anh" required />
+              </div>
+              <div class="form-field">
+                <label>Vai trò / Bộ phận</label>
+                <select id="reviewerRole" class="input-ctrl">
+                  <option value="Giám đốc Tài chính (CFO)">Giám đốc Tài chính (CFO)</option>
+                  <option value="Giám đốc Kinh doanh (CCO)">Giám đốc Kinh doanh (CCO)</option>
+                  <option value="Trưởng phòng Phân tích dữ liệu">Trưởng phòng Phân tích dữ liệu</option>
+                  <option value="Ban Điều hành">Ban Điều hành</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Quyết định phê duyệt</label>
+                <select id="reviewerDecision" class="input-ctrl">
+                  <option value="APPROVED">Phê duyệt phát hành (APPROVED)</option>
+                  <option value="NEEDS_REVISION">Yêu cầu chỉnh sửa (NEEDS_REVISION)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Nhận xét kiểm duyệt</label>
+                <textarea id="reviewerNote" class="input-ctrl" rows="3" placeholder="Ghi chú xác nhận đối soát số liệu, phạm vi hành động hoặc yêu cầu bổ sung..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Lưu quyết định phê duyệt</button>
+            </form>
+
+            <div class="mt-20">
+              <h3 class="sub-h3">Lịch sử phê duyệt</h3>
+              <div id="approvalHistory"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Tải xuống tệp kết quả (`outputs/`)</h2>
+              <span class="muted">Toàn bộ artifact chuẩn Đề 06</span>
+            </div>
+            <div class="downloads-grid" id="downloadsGrid"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Xem trước Báo cáo Quản trị (`outputs/management_draft.md`)</h2>
+            <a class="btn btn-secondary" href="/outputs/management_draft.md" download>⬇ Tải Markdown</a>
+          </div>
+          <pre class="md-preview" id="mdPreview"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="chartTooltip" class="chart-tooltip hidden"></div>
+  <script src="./bootstrap_data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
