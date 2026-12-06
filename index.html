@@ -241,6 +241,8 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline-color:#208694}
 #work .merged-table-wrap.is-all{max-height:620px}
 #work .merged-table-wrap th{position:sticky;top:0;z-index:2}
 #work .btn.disabled-link{opacity:.48;pointer-events:none;cursor:not-allowed}
+#work #steps a.is-locked{opacity:.52;pointer-events:none;cursor:not-allowed;grid-template-columns:24px minmax(0,1fr) auto}
+#work #steps a .nav-lock{font-size:11px;opacity:.75;line-height:1}
 #work .chart-read{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:#edf5f5;border-left:3px solid #165c63;font-size:13.5px;color:#17393e}
 #work .chart-unit{display:inline-block;margin:0 0 8px;padding:3px 9px;border-radius:999px;background:#ddf0ef;color:#165c63;font-size:12px;font-weight:700}
 #work .hyp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
@@ -350,13 +352,13 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline-color:#208694}
   --p-alabaster:#f0efeb;
   --p-peri:#dee7fd;
   --p-blue:#ccdafd;
-  --ink:#232a3e;
-  --ink-soft:#56607a;
+  --ink:#1b2133;
+  --ink-soft:#384158;
   --brand:#4a62a8;
-  --brand-deep:#364b8a;
-  --aqua-ink:#2c6d78;
-  --rose-ink:#a24869;
-  --peach-ink:#8f572e;
+  --brand-deep:#324684;
+  --aqua-ink:#245d67;
+  --rose-ink:#943d5d;
+  --peach-ink:#7e4922;
   --line:#e2e6f0;
   --font-body:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   --font-display:"Plus Jakarta Sans","Be Vietnam Pro",system-ui,sans-serif;
@@ -524,7 +526,30 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline-color:var(--br
 #work .exec-box h3{color:var(--brand-deep);font-size:16px}
 #work .exec-part{background:#ffffff;border:1px solid var(--line);font-size:13.5px}
 #work .exec-part strong.lbl{color:var(--brand);font-family:var(--font-display);font-size:11px;letter-spacing:.09em}
-#work .exec-part textarea{border-color:#c1d1f7;color:var(--ink)}
+#work .exec-part textarea{border-color:#c1d1f7;color:var(--ink);font-weight:700;line-height:1.5}
+#work .why-list{margin:4px 0 0;padding-left:18px;display:grid;gap:5px}
+#work .why-list li{font-size:13.2px;line-height:1.5;color:var(--ink)}
+#work .why-list li strong{color:var(--brand-deep)}
+#work .indep-card{padding:18px 20px;border-radius:16px;background:#ffffff;border:1.5px solid #c7e2dd;box-shadow:0 4px 18px rgba(44,109,120,.06)}
+#work .indep-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:13px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+#work .indep-title-wrap{display:flex;align-items:center;gap:11px;min-width:0}
+#work .indep-ico{width:36px;height:36px;border-radius:10px;background:var(--p-mint);border:1px solid #bcdad5;color:var(--aqua-ink);display:grid;place-items:center;flex-shrink:0}
+#work .indep-title{margin:0;font-family:var(--font-display);font-size:14.5px;font-weight:800;letter-spacing:.01em;color:var(--ink);text-transform:uppercase}
+#work .indep-sub{margin:2px 0 0;font-size:12.5px;color:var(--ink-soft)}
+#work .indep-tol{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;font-family:var(--font-body);font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:650;white-space:nowrap}
+#work .indep-tol.pass{background:var(--p-mint);border:1px solid #a8d4cc;color:var(--aqua-ink)}
+#work .indep-tol.wait{background:var(--p-peach);border:1px solid #ecc6a4;color:var(--peach-ink)}
+#work .indep-tol.fail{background:var(--p-blush);border:1px solid #eab1c3;color:var(--rose-ink)}
+#work .indep-table th{background:var(--p-mint)!important;color:var(--aqua-ink)!important;font-family:var(--font-display);font-size:12.5px}
+#work .indep-val{font-family:var(--font-body);font-variant-numeric:tabular-nums;font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+#work .indep-diff{font-family:var(--font-body);font-variant-numeric:tabular-nums;font-size:13px;font-weight:700;color:var(--aqua-ink);white-space:nowrap}
+#work .indep-diff.fail{color:var(--rose-ink)}
+#work .indep-pill{display:inline-block;padding:3px 10px;border-radius:7px;font-family:var(--font-display);font-size:11.5px;font-weight:700;white-space:nowrap}
+#work .indep-pill.pass{background:var(--p-mint);color:var(--aqua-ink)}
+#work .indep-pill.fail{background:var(--p-blush);color:var(--rose-ink)}
+#work .indep-pill.wait{background:var(--p-alabaster);color:var(--ink-soft);font-family:var(--font-body);font-weight:600}
+#work .indep-row-special td:first-child,#work .indep-row-special .indep-val{color:var(--brand-deep)}
+#work .indep-formula{font-family:var(--font-body);font-size:13px;color:var(--ink-soft)}
 #work .rep-card{background:#ffffff;border:1px solid var(--line);border-top:4px solid var(--brand)}
 #work .rep-card:nth-child(2){border-top-color:#d482a0}
 #work .rep-card:nth-child(3){border-top-color:#69adb8}
@@ -549,10 +574,59 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline-color:var(--br
 #work .action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:960px){#work .action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#work .action-grid{grid-template-columns:minmax(0,1fr)}}
-#work .action-cell{padding:10px 12px;border-radius:11px;background:#f8f9fc;border:1px solid #eaedf5;font-size:12.8px;line-height:1.5;color:var(--ink)}
+#work .action-cell{padding:11px 13px;border-radius:11px;background:#f8f9fc;border:1px solid #eaedf5;font-size:13.5px;line-height:1.52;color:var(--ink)}
 #work .action-cell.is-limit{background:var(--p-peach);border-color:#f0dccb;color:var(--ink-soft)}
 #work .action-cell strong{display:block;font-size:11.5px;font-weight:750;text-transform:uppercase;letter-spacing:.04em;color:var(--brand);margin-bottom:4px}
 #work .action-wide:nth-child(even) .action-cell strong{color:var(--rose-ink)}
+#work .rep-dash-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+@media(max-width:1120px){#work .rep-dash-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){#work .rep-dash-3{grid-template-columns:minmax(0,1fr)}}
+#work .rep-dash-3 .card{padding:14px 16px}
+#work .rep-dash-3 .card h3{font-size:14px;margin-bottom:6px}
+#work .compact-lines{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+#work .compact-lines li{font-size:14px;line-height:1.5;color:var(--ink)}
+#work .compact-lines li strong{color:var(--brand-deep);font-weight:700}
+#work .action-wide:nth-child(even) .compact-lines li strong{color:var(--rose-ink)}
+#work .insight-wide:nth-child(3) .compact-lines li strong{color:var(--aqua-ink)}
+#work .compact-lines li.is-limit-line{color:var(--ink-soft)}
+#work .rep-details{display:grid;gap:10px}
+#work .rep-details details{padding:11px 14px;border-radius:12px;background:#f8f9fc;border:1px solid var(--line)}
+#work .rep-details summary{font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#work .replay-card{padding:18px 20px;border-radius:16px;background:#ffffff;border:1.5px solid #cbd7f5;box-shadow:0 4px 18px rgba(74,98,168,.06)}
+#work .replay-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+#work .replay-title{margin:0;font-family:var(--font-display);font-size:15.5px;font-weight:800;color:var(--ink)}
+#work .replay-sub{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--ink-soft)}
+#work .replay-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+#work .replay-batch-meta{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:#f8f9fc;border:1px solid var(--line);font-size:13px;color:var(--ink)}
+#work .replay-batch-meta strong{color:var(--brand-deep)}
+#work .replay-batch-meta.is-empty{background:var(--p-peach);border-color:#ecc6a4;color:var(--peach-ink)}
+#work .replay-batch-meta.is-empty strong{color:var(--peach-ink)}
+#work .replay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+@media(max-width:820px){#work .replay-grid{grid-template-columns:minmax(0,1fr)}}
+#work .replay-run{padding:14px 16px;border-radius:14px;background:#fafbfe;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+#work .replay-run.run-2{background:#f8fbfb;border-color:#cde0dc}
+#work .replay-run-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+#work .replay-run-head h4{margin:0;font-size:14px;font-weight:800;color:var(--brand-deep)}
+#work .replay-run.run-2 .replay-run-head h4{color:var(--aqua-ink)}
+#work .replay-time-pill{font-size:12px;font-weight:650;padding:3px 10px;border-radius:999px;background:var(--p-peri);color:var(--brand-deep);white-space:nowrap;font-variant-numeric:tabular-nums}
+#work .replay-run.run-2 .replay-time-pill{background:var(--p-mint);color:var(--aqua-ink)}
+#work .replay-time-pill.wait{background:var(--p-alabaster)!important;color:var(--ink-soft)!important}
+#work .replay-time-pill.fail{background:var(--p-blush)!important;color:var(--rose-ink)!important}
+#work .replay-dl{margin:0;display:grid;gap:0}
+#work .replay-dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #eef1f7;font-size:13.2px}
+#work .replay-dl div:last-child{border-bottom:0;padding-bottom:0}
+#work .replay-dl dt{color:var(--ink-soft);font-weight:500}
+#work .replay-dl dd{margin:0;text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+#work .replay-dl div.is-total{border-top:1.5px solid #cbd7f5;margin-top:3px;padding-top:8px}
+#work .replay-dl div.is-total dt,#work .replay-dl div.is-total dd{font-weight:800;color:var(--brand-deep)}
+#work .replay-run.run-2 .replay-dl div.is-total dt,#work .replay-run.run-2 .replay-dl div.is-total dd{color:var(--aqua-ink)}
+#work .replay-dl dd.is-good{color:var(--aqua-ink)}
+#work .replay-dl dd.is-warn{color:var(--peach-ink)}
+#work .replay-dl dd.is-bad{color:var(--rose-ink)}
+#work .replay-proof{padding:12px 15px;border-radius:12px;background:var(--p-mint);border:1px solid #b5d8d1;color:var(--ink);font-size:13.5px;line-height:1.55}
+#work .replay-proof.wait{background:var(--p-alabaster);border-color:var(--line);color:var(--ink-soft)}
+#work .replay-proof.warn{background:var(--p-peach);border-color:#ecc6a4;color:var(--peach-ink)}
+#work .replay-proof.fail{background:var(--p-blush);border-color:#eab1c3;color:var(--rose-ink)}
 #work .insight-wide:nth-child(3){border-left-color:#5ba0ab}
 #work .insight-wide:nth-child(3) .action-head h4,#work .insight-wide:nth-child(3) .action-cell strong{color:var(--aqua-ink)}
 #work .insight-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -16584,8 +16658,9 @@ function run(files,replay=false){
 }
 </script><script>const $=id=>document.getElementById(id), fmt=v=>v==null?"—":new Intl.NumberFormat("vi-VN",{maximumFractionDigits:0}).format(v),pct=v=>v==null?"—":(v*100).toLocaleString("vi-VN",{maximumFractionDigits:2})+"%",money=v=>v==null?"—":fmt(v)+"\u00A0₫";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const steps={data:"Nạp dữ liệu và Schema Gate",quality:"Làm sạch và hợp nhất",eda:"Khám phá dữ liệu",kpi:"KPI và chẩn đoán",tests:"Kiểm thử",report:"Báo cáo và phê duyệt"};
-let result=null, fileTexts=null, busy=false, message="", dimension="channel", approved=false, replayInfo=null, replayError="", mergedQuery="", mergedShowAll=false, mergedRenderToken=0, execVerdictCustom=null, step4Result=null, pendingScrollId="";
+const steps={data:"Nạp dữ liệu",quality:"Làm sạch và hợp nhất",eda:"Khám phá dữ liệu",kpi:"KPI và chẩn đoán",tests:"Kiểm thử",report:"Báo cáo và phê duyệt"};
+const stepOrder=Object.keys(steps);
+let result=null, fileTexts=null, busy=false, message="", dimension="channel", approved=false, replayInfo=null, replayError="", replayBatchName="", mergedQuery="", mergedShowAll=false, mergedRenderToken=0, execVerdictCustom=null, step4Result=null, pendingScrollId="", unlockedStepIndex=0;
 const tab=()=>location.hash.slice(1)||"home";
 function cellCls(val){
  const s=String(val??"").trim();
@@ -16779,7 +16854,7 @@ function qualityPanel(r){
   '</div>'+
   '<div class="actions">'+
    '<button id="replay" '+(busy?"disabled":"")+'>Kiểm thử nạp lại Đề 06 (Replay ×2)</button>'+
-   (ok?'<a class="btn primary" href="#eda" style="color:#fff">Sang Bước 3: Khám phá dữ liệu →</a>':'<span class="btn disabled-link" aria-disabled="true">Đã chặn sang Bước 3 (lỗi đối soát)</span>')+
+   (ok?'<a class="btn primary" href="#eda" data-unlock-step="eda" style="color:#fff">Sang Bước 3: Khám phá dữ liệu →</a>':'<span class="btn disabled-link" aria-disabled="true">Đã chặn sang Bước 3 (lỗi đối soát)</span>')+
   '</div>');
 
  html+='<div class="q-section-gap"></div>'+box("Nhật ký chạy",table(["Lượt","Thời gian (ms)","Đối chiếu"],timings.map(x=>[x.run,x.ms.toFixed(1),x.matched==null?"Gốc":x.matched?"Khớp":"Sai lệch"]))+
@@ -16795,8 +16870,8 @@ function render(){
  const stepEntries=Object.entries(steps);
  const blockedAfterStep2=Boolean(r&&!isStep2Passed(r));
  $("steps").innerHTML=stepEntries.map(([id,label],i)=>{
-  const lock=blockedAfterStep2&&["eda","kpi","tests","report"].includes(id);
-  return '<a class="'+(page===id?"active":"")+(lock?" disabled-link":"")+'" href="#'+(lock?"quality":id)+'"'+(page===id?' aria-current="step"':'')+(lock?' aria-disabled="true" title="Đã chặn vì lỗi đối soát Bước 2"':'')+'><span class="nav-index" aria-hidden="true">'+(i+1)+'</span><span>'+esc(label)+'</span></a>';
+  const lock=blockedAfterStep2&&i>=2;
+  return '<a class="'+(page===id?"active":"")+(lock?" is-locked":"")+'" href="#'+(lock?"quality":id)+'"'+(page===id?' aria-current="step"':'')+(lock?' aria-disabled="true" tabindex="-1" title="Đã chặn vì lỗi đối soát Bước 2"':'')+'><span class="nav-index" aria-hidden="true">'+(i+1)+'</span><span>'+esc(label)+'</span></a>';
  }).join("");
  $("runState").textContent=busy?"Đang tính toán":r?(isStep2Passed(r)?"Có kết quả hợp lệ":"Lỗi đối soát Bước 2"):"Chờ dữ liệu";
  let html=message?'<p role="status" class="error">'+esc(message)+'</p>':"";
@@ -16965,8 +17040,8 @@ function hypothesisCard(h,r,showResult=false){
  const statusBadge=showResult?'<span class="q-badge '+(h.isWeak||h.support<=h.eligible/2?"warn":"")+'">'+esc(h.conclusion)+'</span>':'<span class="q-badge warn">Chờ kiểm chứng ở bước 4</span>';
  let body='<div class="hyp-head'+(showResult?' hyp-head-result':'')+'"><h4>'+esc(h.id)+' · '+esc(h.scopeLabel)+'</h4>'+statusBadge+'</div>';
  if(!showResult){
-  body+='<div class="hyp-block"><strong>1. Quan sát gợi ý:</strong> '+esc(h.observation)+'</div>'+
-   '<div class="hyp-block"><strong>2. Giả thuyết (chỉ đọc):</strong><div class="hyp-readonly" aria-readonly="true">'+esc(h.hypothesis)+'</div></div>'+
+  body+='<div class="hyp-block"><strong>1. Nội dung (giả thuyết chỉ đọc):</strong><div class="hyp-readonly" aria-readonly="true">'+esc(h.hypothesis)+'</div><p class="muted" style="margin:6px 0 0"><em>Gợi ý từ dữ liệu hiện tại:</em> '+esc(h.observation)+'</p></div>'+
+   '<div class="hyp-block"><strong>2. Điều kiện:</strong> '+esc(h.condition)+'</div>'+
    '<div class="hyp-block"><strong>3. Cách kiểm và tiêu chí:</strong> '+esc(h.criteria)+'</div>';
  }else{
   let groupTable="";
@@ -17058,7 +17133,7 @@ function edaPanel(r){
   '<div class="hyp-grid">'+r.hypotheses.map(h=>hypothesisCard(h,r,false)).join("")+'</div>'+
   '<label for="eda-notes" style="display:block;margin-top:10px"><strong>Ghi chú bổ sung của bạn (tùy chọn)</strong></label><textarea id="eda-notes" rows="2" placeholder="Ghi nhận thêm góc nhìn riêng (giả thuyết H1 và H2 giữ nguyên chỉ đọc)...">'+esc(r.annotations["eda-notes"]||"")+'</textarea>'+
   fileLinks(["eda_summary.json","outliers.csv","hypotheses.json"])+
-  '<div class="actions"><a class="btn primary" href="#kpi" style="color:#fff">Sang Bước 4: KPI và chẩn đoán →</a></div>');
+  '<div class="actions"><a class="btn primary" href="#kpi" data-unlock-step="kpi" style="color:#fff">Sang Bước 4: KPI và chẩn đoán →</a></div>');
  return html;
 }
 function signedMoney(v){return v==null?"NA":(v>0?"+":"")+money(v)}
@@ -17173,15 +17248,22 @@ function buildStep4Snapshot(r){
   categoryChannelHeatmap:categoryChannelHeatmapFromS4(s4)
  };
 
- // Pre-build executive verdict, quantitative basis, 3 insights (each tied to 1 chart + 1 Step 4 table, exact matching numbers) & 2 actions
- const profitDroppedWithDiscountUp=Boolean(s4.summary.delta<0&&worstCh&&worstCh.d4!=null&&worstCh.d3!=null&&worstCh.d4>worstCh.d3);
+ // Pre-build executive verdict, 3-line "Vì sao", "Đề nghị", 3 insights (each tied to 1 chart + 1 Step 4 table) & 2 actions
+ const profitDroppedWithDiscountUp=Boolean(s4.summary.delta<0&&worstCh&&worstCh.delta<0&&worstCh.d4!=null&&worstCh.d3!=null&&worstCh.d4>worstCh.d3);
+ s4.profitDroppedWithDiscountUp=profitDroppedWithDiscountUp;
  s4.defaultVerdict=profitDroppedWithDiscountUp
   ? ("Không nên mở rộng giảm giá đại trà ở giai đoạn hiện tại (đề xuất), đặc biệt trên kênh "+worstCh.key+" nơi giảm giá trung vị tăng từ "+worstCh.d3Text+" lên "+worstCh.d4Text+" đi kèm mức giảm lợi nhuận gộp lớn nhất ("+worstCh.deltaShort+", chính xác "+worstCh.deltaText+").")
-  : "Cần người phân tích kết luận.";
+  : "Dữ liệu hiện tại không cho thấy lợi nhuận gộp giảm đi kèm tăng mức giảm giá — cần người phân tích tự viết nhận định từ bảng phân rã Bước 4.";
 
- s4.basisText="Từ Q3 sang Q4/2025, lợi nhuận gộp toàn chuỗi chuyển từ "+summary.q3ProfitShort+" ("+summary.q3ProfitText+") xuống "+summary.q4ProfitShort+" ("+summary.q4ProfitText+"), chênh "+summary.deltaShort+" ("+summary.deltaText+", "+summary.chgPctText+"); biên gộp thay đổi "+summary.marginDiffText+" (từ "+summary.q3MarginText+" sang "+summary.q4MarginText+"). "+
-  "Đóng góp theo kênh: "+chRows.map(c=>c.key+" "+c.deltaShort).join(", ")+"; đóng góp theo nhóm hàng: "+catRows.map(c=>c.key+" "+c.deltaShort).join(", ")+". "+
-  "Tại kênh giảm mạnh nhất ("+worstCh.key+"), giảm giá trung vị thay đổi từ "+worstCh.d3Text+" lên "+worstCh.d4Text+" trong khi số giao dịch COMPLETED chuyển từ "+worstCh.n3Text+" sang "+worstCh.n4Text+".";
+ s4.whyItems=[
+  {label:"Toàn chuỗi",text:"Lợi nhuận gộp từ "+summary.q3ProfitShort+" ("+summary.q3ProfitText+") xuống "+summary.q4ProfitShort+" ("+summary.q4ProfitText+"), chênh "+summary.deltaShort+" ("+summary.chgPctText+"); biên gộp "+summary.q3MarginText+" → "+summary.q4MarginText+" ("+summary.marginDiffText+")."},
+  {label:"Kênh",text:worstCh.key+" giảm mạnh nhất "+worstCh.deltaShort+" (giảm giá trung vị "+worstCh.d3Text+" → "+worstCh.d4Text+", đơn "+worstCh.n3Text+" → "+worstCh.n4Text+"); các kênh còn lại: "+chRows.slice(1).map(c=>c.key+" "+c.deltaShort).join(", ")+"."},
+  {label:"Nhóm hàng",text:worstCat.key+" giảm mạnh nhất "+worstCat.deltaShort+" (tổ hợp sâu nhất "+worstCell.key+" "+worstCell.deltaShort+"); các nhóm còn lại: "+catRows.slice(1).map(c=>c.key+" "+c.deltaShort).join(", ")+"."}
+ ];
+ s4.basisText=s4.whyItems.map(x=>x.label+": "+x.text).join(" ");
+ s4.proposalText=profitDroppedWithDiscountUp
+  ? ("Vì mức giảm lợi nhuận gộp tập trung ở kênh "+worstCh.key+" ("+worstCh.deltaShort+", giảm giá trung vị "+worstCh.d3Text+" → "+worstCh.d4Text+") và tổ hợp "+worstCell.key+" ("+worstCell.deltaShort+"), đề nghị thí điểm kiểm soát mức chiết khấu có đối chứng thay vì áp dụng đại trà")
+  : "Vì số liệu Bước 4 chưa cho thấy lợi nhuận gộp giảm đồng thời với tăng mức giảm giá, đề nghị rà soát trực tiếp phân rã theo kênh và nhóm hàng trước khi quyết định chính sách giá";
 
  s4.insights=[
   {
@@ -17331,7 +17413,7 @@ function kpiPanel(r){
    '</ul></div>'+
   '</div>'+
   fileLinks(["profit_bridge_category.csv","profit_bridge_channel.csv","cohort_comparison.csv","hypothesis_results.json"])+
-  '<div class="actions"><a class="btn primary" href="#tests" style="color:#fff">Sang Bước 5: Kiểm thử →</a></div>');
+  '<div class="actions"><a class="btn primary" href="#tests" data-unlock-step="tests" style="color:#fff">Sang Bước 5: Kiểm thử →</a></div>');
  return html;
 }
 
@@ -17357,8 +17439,11 @@ function testsPanel(r){
  const ran=Boolean(testEvidence);
  const passCnt=ran?testEvidence.rows.filter(x=>x.pass===true).length:0;
  const failCnt=ran?testEvidence.rows.filter(x=>x.pass===false).length:0;
+ const pendingCnt=ran?testEvidence.rows.filter(x=>x.pass==null).length:0;
  const indepCnt=ran?testEvidence.indep.filter(x=>x.passed).length:0;
  const replayRun2Added=replayInfo&&replayInfo[1]?replayInfo[1].added:null;
+ const hasBatch=Boolean(fileTexts?.["replay_batch.csv"]);
+ const isSample=staged?.source==="Đề 06";
 
  let html='<div class="step-head-bar"><div>'+header("BƯỚC 5 / 06","Kiểm thử","Câu hỏi: Kết quả có đáng tin không?")+'</div><div class="actions" style="margin:0"><button id="test-suite" class="primary" '+(busy||staged?.id!==r.runId?"disabled":"")+'>Chạy tất cả</button></div></div>';
 
@@ -17367,16 +17452,26 @@ function testsPanel(r){
  }
 
  // 3 thẻ tổng quan
+ const indepTotal=ran?testEvidence.indep.length:5;
+ const testSub=!ran
+  ?"Bấm 'Chạy tất cả' để kiểm thử"
+  :failCnt?"Có "+failCnt+" test không đạt"
+  :pendingCnt?"Còn "+pendingCnt+" test chưa chạy (cần lô replay)"
+  :"Đạt toàn bộ 8/8 test";
+ const repCardVal=replayRun2Added!=null?(fmt(replayRun2Added)+" khóa mới"):(hasBatch?"Chưa chạy":"Chưa có lô");
+ const repCardSub=replayInfo
+  ?(replayInfo[1]?.passed?"Khớp tập khóa & doanh thu lượt 1":"Sai lệch khi nạp lại")
+  :(hasBatch?"Bấm 'Chạy replay ×2' ở mục 3":(isSample?"Dùng lô mẫu hoặc tải tệp ở mục 3":"Tải replay_batch.csv ở mục 3"));
  html+='<div class="grid">'+
-  card("Test đạt",ran?(passCnt+"/8"):"Chưa chạy",ran?(failCnt?"Có "+failCnt+" test không đạt":"Đạt toàn bộ 8/8 test"):"Bấm 'Chạy tất cả' để kiểm thử")+
-  card("KPI kiểm độc lập",ran?(indepCnt+"/3 khớp"):"Chưa chạy",ran?"Doanh thu, Lợi nhuận gộp, Hoàn thành CT":"Chưa thực thi mã kiểm độc lập")+
-  card("Replay lần 2",replayRun2Added!=null?(fmt(replayRun2Added)+" khóa mới"):"Chưa chạy",replayInfo?(replayInfo[1]?.passed?"Khớp tập khóa & doanh thu lượt 1":"Sai lệch khi nạp lại"):"Chưa chạy kiểm thử nạp lại")+
+  card("Test đạt",ran?(passCnt+"/8"):"Chưa chạy",testSub)+
+  card("KPI kiểm độc lập",ran?(indepCnt+"/"+indepTotal+" khớp"):"Chưa chạy",ran?"Doanh thu, LN gộp, Biên gộp, Chỉ tiêu, Đổi hàng":"Chưa thực thi mã kiểm độc lập")+
+  card("Replay lần 2",repCardVal,repCardSub)+
   '</div>';
 
- // 1. Tám test (test không đạt đưa lên đầu; chưa chạy ghi "Chưa chạy")
+ // 1. Bảng đối soát 8 test (test không đạt đưa lên đầu; chưa chạy ghi "Chưa chạy")
  const rawRows=ran?testEvidence.rows:defaultTestSpec().map(x=>({...x,actual:"Chưa chạy",pass:null}));
  const orderedRows=ran?[...rawRows.filter(x=>x.pass===false),...rawRows.filter(x=>x.pass!==false)]:rawRows;
- html+=box("1. Tám test bắt buộc",
+ html+=box("1. Bảng đối soát 8 test",
   '<div class="table"><table><thead><tr><th>Test</th><th>Đầu vào</th><th>Kỳ vọng</th><th>Thực tế</th><th>Kết luận</th></tr></thead><tbody>'+
   orderedRows.map(t=>{
    const cls=t.pass===false?' class="row-fail"':"";
@@ -17384,25 +17479,119 @@ function testsPanel(r){
    return '<tr'+cls+'><td><strong>'+esc(t.test)+'</strong></td><td>'+esc(t.input)+'</td><td>'+esc(t.expected)+'</td><td>'+esc(t.actual)+'</td><td>'+esc(verdict)+'</td></tr>';
   }).join("")+'</tbody></table></div>');
 
- // 2. Kiểm tra độc lập KPI
- const indepRows=ran
-  ? testEvidence.indep.map(x=>[x.kpi,x.mainText,x.indepText,x.diffText+(x.passed?" (Khớp)":" (Lệch)")])
-  : [["Doanh thu","Chưa chạy","Chưa chạy","Chưa chạy"],["Lợi nhuận gộp","Chưa chạy","Chưa chạy","Chưa chạy"],["Hoàn thành chỉ tiêu","Chưa chạy","Chưa chạy","Chưa chạy"]];
- html+='<div class="q-section-gap"></div>'+box("2. Kiểm tra độc lập KPI (toàn kỳ 2025)",
-  table(["KPI","Phần tính chính","Mã kiểm riêng","Sai lệch"],indepRows));
-
- // 3. Replay + nút chọn replay_batch.csv + báo lỗi ngay dưới nút nếu sai tệp
- const repRows=replayInfo
-  ? replayInfo.map((x,i)=>[i+1,fmt(x.added),fmt(x.dupAdded),fmt(x.n),money(x.revenue)])
-  : [[1,"Chưa chạy","Chưa chạy","Chưa chạy","Chưa chạy"],[2,"Chưa chạy","Chưa chạy","Chưa chạy","Chưa chạy"]];
- html+='<div class="q-section-gap"></div>'+box("3. Replay (nạp lại 2 lần liên tiếp)",
-  '<div class="actions" style="margin-top:0">'+
-   '<button id="replay" '+(busy?"disabled":"")+'>Chạy Replay (×2)</button>'+
-   '<label class="file-control"><span aria-hidden="true">Chọn replay_batch.csv</span><input id="upload-replay" aria-label="Chọn replay_batch.csv" type="file" accept=".csv" '+(busy?"disabled":"")+'></label>'+
+ // 2. Kiểm tra độc lập KPI (chi tiết 5 KPI trọng yếu toàn kỳ 2025)
+ const indepSpec=[
+  {kpi:"1. Doanh thu thuần (Net Rev)",formula:"Σ ROUND_HALF_UP(Q × P × (1 − D))",special:false},
+  {kpi:"2. Lợi nhuận gộp (Gross Profit)",formula:"Σ (Doanh thu − Q × unit_cost)",special:false},
+  {kpi:"3. Biên lợi nhuận gộp (GM)",formula:"Lợi nhuận gộp / Doanh thu thuần",special:false},
+  {kpi:"4. Hoàn thành chỉ tiêu (Target)",formula:"Doanh thu / Σ revenue_target (tháng–cửa hàng)",special:false},
+  {kpi:"5. Tỷ lệ đề nghị đổi hàng (KPI riêng)",formula:"Đơn có ≥ 1 EXCHANGE_REQUEST / Tổng COMPLETED",special:true}
+ ];
+ const indepList=ran?testEvidence.indep:indepSpec.map(x=>({...x,mainText:"Chưa chạy",indepText:"Chưa chạy",diffText:"Chưa chạy",absDiff:null,passed:null}));
+ const indepAllOk=ran&&testEvidence.indep.every(x=>x.passed);
+ const maxAbsDiff=ran?Math.max(0,...testEvidence.indep.map(x=>Number.isFinite(x.absDiff)?x.absDiff:0)):null;
+ const tolBadge=ran
+  ? (indepAllOk
+     ? '<span class="indep-tol pass">Sai số: '+maxAbsDiff.toExponential(6)+' &lt; 1e-6 (PASS)</span>'
+     : '<span class="indep-tol fail">Sai số: '+maxAbsDiff.toExponential(6)+' ≥ 1e-6 (FAIL)</span>')
+  : '<span class="indep-tol wait">Chưa chạy · Dung sai: |diff| &lt; 1e-6</span>';
+ html+='<div class="q-section-gap"></div><section class="indep-card">'+
+  '<div class="indep-head">'+
+   '<div class="indep-title-wrap">'+
+    '<span class="indep-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>'+
+    '<div><h3 class="indep-title">2. Kiểm tra độc lập 5 KPI trọng yếu (Toàn kỳ 2025)</h3>'+
+    '<p class="indep-sub">Đối chiếu chéo tách rời giữa phần tính chính (BigInt ROUND_HALF_UP) và mã kiểm độc lập · Yêu cầu dung sai: |diff| &lt; 1e-6</p></div>'+
+   '</div>'+tolBadge+
   '</div>'+
-  (replayError?'<div class="error" role="alert" style="margin:8px 0 12px">'+esc(replayError)+'</div>':'')+
-  table(["Lượt","Khóa mới","Bản dư","Tổng khóa","Doanh thu"],repRows)+
-  '<p class="muted" style="margin:8px 0 0">Lô 01/2026 chạy trên bản sao trạng thái lịch sử, không cộng vào KPI năm 2025.</p>');
+  '<div class="table indep-table"><table><thead><tr>'+
+   '<th>Chỉ số KPI (Năm 2025)</th><th>Công thức độc lập</th><th>Phần tính chính</th><th>Mã kiểm riêng</th><th>Độ lệch tuyệt đối</th><th>Kết luận</th>'+
+  '</tr></thead><tbody>'+
+  indepList.map(x=>{
+   const rowCls=x.special?' class="indep-row-special"':(x.passed===false?' class="row-fail"':'');
+   const pillCls=x.passed==null?"wait":x.passed?"pass":"fail";
+   const pillTxt=x.passed==null?"Chưa chạy":x.passed?"PASS":"FAIL";
+   const diffCls="indep-diff"+(x.passed===false?" fail":"");
+   return '<tr'+rowCls+'>'+
+    '<td><strong>'+esc(x.kpi)+'</strong></td>'+
+    '<td class="indep-formula">'+esc(x.formula)+'</td>'+
+    '<td class="'+(ran?'indep-val':'t-nowrap')+'">'+esc(x.mainText)+'</td>'+
+    '<td class="'+(ran?'indep-val':'t-nowrap')+'">'+esc(x.indepText)+'</td>'+
+    '<td class="'+(ran?diffCls:'t-nowrap')+'">'+esc(x.diffText)+'</td>'+
+    '<td class="t-nowrap"><span class="indep-pill '+pillCls+'">'+pillTxt+'</span></td>'+
+   '</tr>';
+  }).join("")+
+  '</tbody></table></div></section>';
+
+ // 3. Replay — Thẻ so sánh hai lượt & khung chứng minh tính bất biến
+ const repRan=Boolean(replayInfo&&replayInfo.length>=2);
+ const r1=repRan?replayInfo[0]:null, r2=repRan?replayInfo[1]:null;
+ const repTotalConflicts=repRan?(r1.conflictAdded+r2.conflictAdded):0;
+ const repDeltaKeys=repRan?(r2.n-r1.n):null;
+ const repDeltaRev=repRan?(r2.revenue-r1.revenue):null;
+ const repAllPassed=repRan&&r1.passed&&r2.passed&&repDeltaKeys===0&&repDeltaRev===0&&repTotalConflicts===0;
+ const repHeadBadge=!hasBatch
+  ? '<span class="q-badge warn">Chưa có lô replay</span>'
+  : !repRan
+   ? '<span class="q-badge warn">Chưa chạy</span>'
+   : repTotalConflicts>0
+    ? '<span class="q-badge warn">Có xung đột · Cần người kiểm tra</span>'
+    : repAllPassed
+     ? '<span class="q-badge">+'+fmt(r2.added)+' khóa lượt 2 · Đạt</span>'
+     : '<span class="q-badge err">Không đạt</span>';
+
+ const renderReplayCard=(idx,item)=>{
+  const runCls=idx===2?"replay-run run-2":"replay-run";
+  const pill=!item
+   ? '<span class="replay-time-pill wait">Chưa chạy</span>'
+   : '<span class="replay-time-pill'+(item.passed===false?' fail':'')+'">'+item.ms.toFixed(1)+' ms'+(idx===2?(item.passed?' · Đạt':item.conflictAdded>0?' · Cần kiểm tra':' · Không đạt'):'')+'</span>';
+  const conflictTxt=!item?"Chưa chạy":(item.conflictAdded>0?(fmt(item.conflictAdded)+" (Cần người kiểm tra)"):"0");
+  const conflictCls=!item?"":(item.conflictAdded>0?" is-bad":" is-good");
+  const totalEq=!item?"Chưa chạy":(fmt(item.beforeKeys)+" + "+fmt(item.added)+" = "+fmt(item.n));
+  const newCls=!item?"":(idx===2&&item.added===0?" is-good":idx===2&&item.added>0?" is-bad":" is-good");
+  return '<article class="'+runCls+'">'+
+   '<div class="replay-run-head"><h4>Lượt '+idx+(idx===1?' (Nạp lô lần đầu)':' (Nạp lại cùng lô)')+'</h4>'+pill+'</div>'+
+   '<dl class="replay-dl">'+
+    '<div><dt>Khóa sạch trước khi nạp</dt><dd>'+(item?fmt(item.beforeKeys):'Chưa chạy')+'</dd></div>'+
+    '<div><dt>Dòng nhận từ lô</dt><dd>'+(item?fmt(item.received):'Chưa chạy')+'</dd></div>'+
+    '<div><dt>Khóa mới</dt><dd class="'+newCls+'">'+(item?('+'+fmt(item.added)):'Chưa chạy')+'</dd></div>'+
+    '<div><dt>Bản dư</dt><dd class="'+(item&&item.dupAdded>0?'is-warn':'')+'">'+(item?fmt(item.dupAdded):'Chưa chạy')+'</dd></div>'+
+    '<div><dt>Cách ly</dt><dd>'+(item?fmt(item.quarAdded):'Chưa chạy')+'</dd></div>'+
+    '<div><dt>Xung đột</dt><dd class="'+conflictCls+'">'+esc(conflictTxt)+'</dd></div>'+
+    '<div class="is-total"><dt>Tổng khóa sau nạp</dt><dd>'+esc(totalEq)+'</dd></div>'+
+    '<div><dt>Doanh thu bản sao</dt><dd>'+(item?money(item.revenue):'Chưa chạy')+'</dd></div>'+
+    '<div><dt>Thời gian</dt><dd>'+(item?(item.ms.toFixed(1)+' ms'):'Chưa chạy')+'</dd></div>'+
+   '</dl></article>';
+ };
+
+ const proofCls=!repRan?"wait":repTotalConflicts>0?"warn":repAllPassed?"":"fail";
+ const proofHtml=!hasBatch
+  ? '<strong>Chứng minh tính bất biến:</strong> Chưa có lô replay. '+(isSample?'Hãy bấm "Dùng lô mẫu Đề 06" hoặc "Tải replay_batch.csv" để chạy kiểm chứng nạp lại hai lượt.':'Hãy bấm "Tải replay_batch.csv" để chạy kiểm chứng nạp lại hai lượt liên tiếp trên cùng một tệp.')
+  : !repRan
+   ? '<strong>Chứng minh tính bất biến:</strong> Chưa chạy. Bấm "Chạy replay ×2" để nạp cùng lô hai lượt liên tiếp trên bản sao trạng thái.'
+   : '<strong>Chứng minh tính bất biến:</strong> Số khóa lần 2 − lần 1 = <strong>'+(repDeltaKeys>0?'+':'')+fmt(repDeltaKeys)+'</strong>; doanh thu lần 2 − lần 1 = <strong>'+signedMoney(repDeltaRev)+'</strong>; kết luận: <strong>'+(repAllPassed?'Đạt':'Không đạt')+'</strong>'+(repTotalConflicts>0?' — phát hiện xung đột khóa, <strong>Cần người kiểm tra</strong>.':' (nạp lại không tạo khóa trùng và không cộng dồn doanh thu).');
+
+ const replayBatchLine=hasBatch
+  ? '<p class="replay-batch-meta"><strong>Lô đang dùng:</strong> '+esc(replayBatchName||"replay_batch.csv")+' · Chạy lượt 1 rồi lượt 2 trên cùng tệp này, không cần tải lại lần hai.</p>'
+  : '<p class="replay-batch-meta is-empty"><strong>Chưa có lô replay:</strong> '+(isSample?'Bạn có thể dùng lô mẫu Đề 06 hoặc tải tệp replay_batch.csv từ máy.':'Hãy tải tệp replay_batch.csv từ máy để chạy thử nghiệm nạp lại hai lượt.')+'</p>';
+
+ const replayControlsHtml=!hasBatch
+  ? ((isSample?'<button id="use-sample-replay" class="primary" '+(busy?"disabled":"")+'>Dùng lô mẫu Đề 06</button>':'')+
+     '<label class="file-control"><span aria-hidden="true">Tải replay_batch.csv</span><input id="upload-replay" aria-label="Tải replay_batch.csv" type="file" accept=".csv" '+(busy?"disabled":"")+'></label>')
+  : ('<label class="file-control"><span aria-hidden="true">Tải replay_batch.csv</span><input id="upload-replay" aria-label="Tải replay_batch.csv" type="file" accept=".csv" '+(busy?"disabled":"")+'></label>'+
+     '<button id="replay" class="primary" '+(busy?"disabled":"")+'>Chạy replay ×2</button>');
+
+ html+='<div class="q-section-gap"></div><section class="replay-card">'+
+  '<div class="replay-head">'+
+   '<div><h3 class="replay-title">3. Thực nghiệm nạp lại hai lượt (Replay) &amp; tính bất biến</h3>'+
+   '<p class="replay-sub">Nạp cùng một lô dữ liệu hai lần liên tiếp trên bản sao trạng thái để kiểm tra tính bất biến (nạp lại nhiều lần không làm tăng khóa hay cộng dồn doanh thu); toàn bộ lô thử nghiệm không cộng vào KPI năm 2025.</p></div>'+
+   repHeadBadge+
+  '</div>'+
+  replayBatchLine+
+  '<div class="replay-controls">'+replayControlsHtml+'</div>'+
+  (replayError?'<div class="error" role="alert" style="margin:0 0 12px">'+esc(replayError)+'</div>':'')+
+  '<div class="replay-grid">'+renderReplayCard(1,r1)+renderReplayCard(2,r2)+'</div>'+
+  '<div class="replay-proof '+proofCls+'">'+proofHtml+'</div>'+
+ '</section>';
 
  // 4. Thời gian chạy cùng dữ liệu
  const timeRows=[
@@ -17413,13 +17602,21 @@ function testsPanel(r){
   table(["Lần","Thời gian","Kết quả khớp"],timeRows)+
   '<div class="actions"><button id="measure" '+(staged?.id===r.runId?"":"disabled")+'>Đo lại lần 2</button></div>');
 
- // 5. Lỗi đã sửa (hiện sẵn, không cần tải tệp)
- html+='<div class="q-section-gap"></div>'+box("5. Lỗi đã sửa (hiện sẵn)",
-  table(["Lỗi","Trước","Cách sửa","Sau"],FIXED_BUGS_LOG));
+ // 5. Lỗi đã sửa (chỉ hiện sau khi đã chạy Replay lượt 2)
+ if(replayInfo&&replayInfo.length>=2){
+  html+='<div class="q-section-gap"></div>'+box("5. Lỗi đã sửa",
+   table(["Lỗi","Trước","Cách sửa","Sau"],FIXED_BUGS_LOG));
+ }
 
  // Kết luận cuối bước 5
- const conclText=ran?("KẾT LUẬN: "+passCnt+"/8 test đạt."+(failCnt?" Đang khóa phê duyệt ở Bước 6 vì còn test không đạt.":" Dữ liệu đủ độ tin cậy để chuyển sang Báo cáo & Phê duyệt.")):"KẾT LUẬN: Chưa chạy kiểm thử (0/8). Hãy bấm 'Chạy tất cả' để mở khóa phê duyệt ở Bước 6.";
- html+='<div class="t-footer '+(ran&&failCnt>0?"fail":"")+'"><strong>'+esc(conclText)+'</strong><div class="actions" style="margin:0"><button data-skill-file="run_log.json">Tải nhật ký</button><a class="btn primary" href="#report" style="color:#fff">Sang báo cáo →</a></div></div>';
+ const conclText=!ran
+  ? "KẾT LUẬN: Chưa chạy kiểm thử (0/8). Hãy bấm 'Chạy tất cả' để mở khóa phê duyệt ở Bước 6."
+  : failCnt>0
+   ? "KẾT LUẬN: "+passCnt+"/8 test đạt. Đang khóa phê duyệt ở Bước 6 vì còn test không đạt."
+   : pendingCnt>0
+    ? "KẾT LUẬN: "+passCnt+"/8 test đạt. Cần tải lô replay ở mục 3 để chạy đủ 8/8 test và mở khóa phê duyệt ở Bước 6."
+    : "KẾT LUẬN: "+passCnt+"/8 test đạt. Dữ liệu đủ độ tin cậy để chuyển sang Báo cáo & Phê duyệt.";
+ html+='<div class="t-footer '+(ran&&(failCnt>0||pendingCnt>0)?"fail":"")+'"><strong>'+esc(conclText)+'</strong><div class="actions" style="margin:0"><button data-skill-file="run_log.json">Tải nhật ký</button><a class="btn primary" href="#report" data-unlock-step="report" style="color:#fff">Sang báo cáo →</a></div></div>';
  return html;
 }
 
@@ -17573,16 +17770,16 @@ function reportPanel(r){
 
  let html='<div class="step-head-bar"><div>'+header("BƯỚC 6 / 06","Báo cáo và phê duyệt","Câu hỏi: Ban Giám đốc nên quyết định gì về đợt giảm giá?")+'</div><div>'+testBadge+'</div></div>';
 
- // 1. Khối "Trả lời Ban Giám đốc" & Khối "Kết luận" (lấy trực tiếp từ s4)
- html+='<section class="exec-box"><h3>1. Trả lời Ban Giám đốc &amp; Kết luận</h3>'+
-  '<p class="muted" style="margin:0 0 10px"><strong>Câu hỏi quyết định:</strong> Ban Giám đốc nên quyết định gì về đợt giảm giá? · <em>Tổng hợp trực tiếp từ kết quả Bước 3, 4, 5 (phiên '+esc(s4.runId)+').</em></p>'+
+ // 1. Khối "Kết luận" (lấy trực tiếp từ s4 — không lặp câu hỏi quyết định, chỉ hiện nhận định 1 lần trong ô sửa được)
+ html+='<section class="exec-box"><h3>Kết luận</h3>'+
   '<div class="exec-parts">'+
-   '<div class="exec-part"><strong class="lbl">Nhận định (bản đề xuất — người duyệt có thể sửa trước khi phê duyệt)</strong>'+
-    '<p style="margin:0 0 8px"><strong>'+esc(verdictText)+'</strong></p>'+
-    '<textarea id="exec-statement" rows="2" aria-label="Sửa nhận định đề xuất trước khi phê duyệt">'+esc(verdictText)+'</textarea></div>'+
-   '<div class="exec-part"><strong class="lbl">Căn cứ định lượng (từ Bước 4)</strong>'+esc(s4.basisText)+'</div>'+
-   '<div class="exec-part"><strong class="lbl">Đề nghị bước tiếp theo</strong>Ưu tiên triển khai thí điểm có đối chứng thay vì mở rộng giảm giá diện rộng — <a class="jump-link" href="#report-actions" data-scroll-to="report-actions">xem chi tiết 2 hành động đề xuất bên dưới ↓</a>.</div>'+
-   '<div class="exec-part"><strong class="lbl">Giới hạn</strong>Mọi số liệu đều phản ánh liên hệ quan sát mô tả trên dữ liệu Q3–Q4/2025, không kết luận nhân quả; các mức thí điểm là đề xuất chưa được dữ liệu chứng minh.</div>'+
+   '<div class="exec-part"><strong class="lbl">Đề xuất, người duyệt có thể sửa</strong>'+
+    '<textarea id="exec-statement" rows="2" aria-label="Đề xuất nhận định, người duyệt có thể sửa">'+esc(verdictText)+'</textarea></div>'+
+   '<div class="exec-part"><strong class="lbl">Vì sao</strong><ul class="why-list">'+
+    s4.whyItems.map(item=>'<li><strong>'+esc(item.label)+':</strong> '+esc(item.text)+'</li>').join("")+
+   '</ul></div>'+
+   '<div class="exec-part"><strong class="lbl">Đề nghị</strong>'+esc(s4.proposalText)+' — <a class="jump-link" href="#report-actions" data-scroll-to="report-actions">xem 2 hành động đề xuất bên dưới ↓</a>.</div>'+
+   '<div class="exec-part"><strong class="lbl">Giới hạn</strong>Số liệu chỉ phản ánh liên hệ quan sát mô tả trên dữ liệu Q3–Q4/2025, không kết luận nhân quả và các mức thử nghiệm chỉ mang tính đề xuất.</div>'+
   '</div></section>';
 
  // 2. Dashboard: 4 thẻ KPI + Bảng KPI gọn (trùng tuyệt đối Bước 4) + 4 biểu đồ kèm nguồn "Từ bước 4, mục …"
@@ -17661,7 +17858,7 @@ function reportPanel(r){
   '</div></details>');
 
  // 6. Trạng thái kiểm thử (từ Bước 5), phê duyệt, tải ZIP
- html+='<div class="q-section-gap"></div>'+approvalPanel(r,allTestsPassed,passCnt,ran);
+ html+='<div id="approval-slot" class="q-section-gap">'+approvalPanel(r,allTestsPassed,passCnt,ran)+'</div>';
  return html;
 }
 function draw(r){
@@ -17675,7 +17872,7 @@ async function execute(confirmed=""){
  const start=performance.now(), next=orchestrate(staged.files,staged.id,confirmed);
  if(next.status!=="ok"){attempt=next;message=next.message+(result?" Kết quả hợp lệ trước đó vẫn khả dụng.":"");return}
  attempt=null;timings=[{run:1,ms:performance.now()-start}];reviewer="";
- result=next.r;result.annotations={};decisionRecord=null;testEvidence=null;step4Result=null;fileTexts=staged.files;approved=false;replayInfo=null;replayError="";mergedQuery="";mergedShowAll=false;execVerdictCustom=null;
+ result=next.r;result.annotations={};decisionRecord=null;testEvidence=null;step4Result=buildStep4Snapshot(result);result.step4=step4Result;fileTexts={...staged.files};approved=false;replayInfo=null;replayError="";replayBatchName=staged.files["replay_batch.csv"]?(staged.source==="Đề 06"?"replay_batch.csv (lô mẫu Đề 06)":"replay_batch.csv (nạp kèm ở Bước 1)"):"";mergedQuery="";mergedShowAll=false;execVerdictCustom=null;
  staged.succeededAt=Date.now();staged.analysisReviewer=confirmed;result.schemaGate={status:staged.schemaStatus,reviewer:staged.schemaReviewer||null,warnings:staged.warnings,mapping:staged.mapping};staged.saved=await persist(staged);
  location.hash="quality";
  }catch(e){message=e.message+(result?" Kết quả hợp lệ trước đó vẫn khả dụng.":"")}finally{busy=false;render()}
@@ -17777,10 +17974,11 @@ function diagnostics(r){
  const hypotheses=[
   {
    id:"H1",
-   scopeLabel:"Áp dụng Q3–Q4 · Nhóm hàng × Kênh",
+   scopeLabel:"Hàng cũ (>90 ngày) được giảm giá sâu hơn",
    observation:h1Obs,
    hypothesis:"Trong Q3–Q4, trong cùng tổ hợp nhóm hàng × kênh, nhóm >90 ngày có trung vị giảm giá cao hơn nhóm <=90 ngày.",
-   criteria:"Chỉ áp dụng cho Q3–Q4, phân tầng theo nhóm hàng × kênh. Tổ hợp đủ mẫu khi cả hai nhóm tuổi (<=90 ngày và >90 ngày) đều có >= 30 giao dịch; ủng hộ khi hơn một nửa (> 50%) số tổ hợp đủ mẫu có trung vị giảm giá nhóm >90 ngày cao hơn.",
+   condition:"Phạm vi Q3–Q4/2025 trên giao dịch COMPLETED, phân tầng theo từng tổ hợp nhóm hàng × kênh. Chỉ đưa vào kiểm chứng những tổ hợp mà cả hai nhóm tuổi (≤90 ngày và >90 ngày) đều có ≥ 30 giao dịch.",
+   criteria:"So sánh trung vị giảm giá giữa nhóm >90 ngày và ≤90 ngày trong từng tổ hợp đủ điều kiện. Kết luận ủng hộ khi hơn một nửa (> 50%) số tổ hợp đủ điều kiện có trung vị giảm giá nhóm >90 ngày cao hơn; nếu chênh lệch rất nhỏ hoặc có nhóm đi ngược thì ghi rõ bằng chứng yếu (không kết luận nhân quả).",
    eligible:h1Valid.length,support:h1Support,counter:h1Counter,equal:h1Equal,
    isWeak:h1Weak,
    magnitudeText:h1Diffs.length?("Chênh lệch giảm giá trung vị (>90 − <=90) dao động từ "+(h1MinDiff*100).toLocaleString("vi-VN",{maximumFractionDigits:2})+" đ% đến "+(h1MaxDiff>0?"+":"")+(h1MaxDiff*100).toLocaleString("vi-VN",{maximumFractionDigits:2})+" đ%, trung vị chênh lệch là "+(h1MedDiff>0?"+":"")+(h1MedDiff*100).toLocaleString("vi-VN",{maximumFractionDigits:2})+" đ%."):"Chưa có tổ hợp đủ mẫu.",
@@ -17792,10 +17990,11 @@ function diagnostics(r){
   },
   {
    id:"H2",
-   scopeLabel:"Nhóm hàng tăng tỷ trọng >90 ngày (Q3 → Q4)",
+   scopeLabel:"Tăng tỷ trọng hàng cũ đi kèm giảm lợi nhuận gộp",
    observation:h2Obs,
    hypothesis:"Nhóm hàng tăng tỷ trọng giao dịch >90 ngày từ Q3 sang Q4 thì lợi nhuận gộp giảm.",
-   criteria:"Chỉ xét các nhóm hàng có >= 30 giao dịch ở mỗi quý và có tỷ trọng giao dịch >90 ngày tăng từ Q3 sang Q4; ủng hộ khi hơn một nửa (> 50%) số nhóm hàng đủ mẫu này có lợi nhuận gộp giảm (Q4 − Q3 < 0).",
+   condition:"Chỉ xét các nhóm hàng có ≥ 30 giao dịch COMPLETED ở mỗi quý (Q3 và Q4/2025) và có tỷ trọng giao dịch >90 ngày tăng từ Q3 sang Q4.",
+   criteria:"So sánh lợi nhuận gộp Q4 với Q3 (Δ = Q4 − Q3) ở từng nhóm hàng đủ điều kiện. Kết luận ủng hộ khi hơn một nửa (> 50%) số nhóm hàng đủ điều kiện có lợi nhuận gộp giảm (Q4 − Q3 < 0); nếu mức tăng tỷ trọng nhỏ hoặc có nhóm đi ngược thì ghi rõ bằng chứng yếu (không kết luận nhân quả).",
    eligible:h2Valid.length,support:h2Support,counter:h2Counter,equal:h2Equal,
    isWeak:h2Weak,
    magnitudeText:h2Valid.length?("Tỷ trọng >90 ngày ở các nhóm đủ mẫu tăng từ +"+(h2MinOlder*100).toLocaleString("vi-VN",{maximumFractionDigits:2})+" đ% đến +"+(h2MaxOlder*100).toLocaleString("vi-VN",{maximumFractionDigits:2})+" đ%; tổng Δ lợi nhuận gộp của các nhóm này là "+(h2SumDelta>0?"+":"")+money(h2SumDelta)+"."):"Không có nhóm hàng đủ mẫu có tỷ trọng >90 ngày tăng.",
@@ -17956,7 +18155,8 @@ async function persist(session){try{await sessionStore("readwrite",s=>s.put(sess
 async function inspectSession(entries,source,manual={}){
  const session={id:"De_06-"+new Date().toISOString().replace(/[:.]/g,"-")+"-"+Math.random().toString(36).slice(2,8),source,entries,files:{},list:[],errors:[],warnings:[],mapping:{},manual,valid:false};
  const byName=new Map();
- for(const entry of entries){const name=entry.path.split("/").at(-1),key=name.toLowerCase();const info={name,path:entry.path,size:entry.bytes.length,count:null,head:[],sample:[],check:"Ngoài manifest"};session.list.push(info);if(byName.has(key)){session.errors.push("Tên tệp trùng: "+name);continue}byName.set(key,{entry,info})}
+ const isReplayFile=k=>k==="replay_batch.csv"||k==="replay_batch.json";
+ for(const entry of entries){const name=entry.path.split("/").at(-1),key=name.toLowerCase();const info={name,path:entry.path,size:entry.bytes.length,count:null,head:[],sample:[],check:isReplayFile(key)?"Lô replay, dùng ở bước 5":"Ngoài manifest"};session.list.push(info);if(byName.has(key)){session.errors.push("Tên tệp trùng: "+name);continue}byName.set(key,{entry,info})}
  const readJson=key=>{const item=byName.get(key);if(!item)return null;try{const obj=JSON.parse(decoder.decode(item.entry.bytes).replace(/^\uFEFF/,""));item.info.sampleText=JSON.stringify(Array.isArray(obj)?obj.slice(0,3):obj,null,2);return obj}catch(e){session.errors.push(key+": "+e.message);return null}};
  const manifest=readJson("manifest.json"),mapping=readJson("schema_mapping.json");
  const manifestEntries=Array.isArray(manifest)?manifest:manifest?.files;
@@ -17971,6 +18171,7 @@ async function inspectSession(entries,source,manual={}){
    const expected=needed.map(k=>manual[name]?.[k]||Object.keys(aliases).find(src=>aliases[src]===canonical(k))||k);
    const t=csvItem?parseRows(decoder.decode(entry.bytes)):jsonTable(readJson(info.name.toLowerCase()),expected);
    info.count=t.rows.length;info.head=t.head;info.sample=t.rows.slice(0,5);info.tableName=name;
+   if(name==="replay_batch.csv")info.check="Lô replay, dùng ở bước 5";
    session.mapping[name]=Object.fromEntries(needed.map((k,i)=>[k,expected[i]]));
    const indices=expected.map(k=>t.head.indexOf(k));
    const missing=expected.filter((k,i)=>indices[i]<0);
@@ -17985,6 +18186,7 @@ async function inspectSession(entries,source,manual={}){
   for(const entry of manifestEntries){
    const key=typeof entry?.file==="string"?entry.file.split("/").at(-1).toLowerCase():"";
    const item=byName.get(key);
+   if(isReplayFile(key)){seen.add(key);if(item)item.info.check="Lô replay, dùng ở bước 5";continue}
    if(!key||seen.has(key)||!Number.isInteger(entry.rows)||entry.rows<0||!/^[a-f0-9]{64}$/i.test(entry.sha256)|| (entry.bytes!==undefined&&(!Number.isInteger(entry.bytes)||entry.bytes<0))){session.errors.push("Mục manifest không hợp lệ: "+(key||"thiếu tên"));continue}
    seen.add(key);
    if(!item){session.errors.push("Manifest khai báo tệp chưa nhận: "+entry.file);continue}
@@ -17997,16 +18199,20 @@ async function inspectSession(entries,source,manual={}){
    item.info.check=checks.length?checks.join(" · "):"Khớp";
    if(checks.length)session.warnings.push(entry.file+": "+item.info.check);
   }
-  for(const info of session.list)if(/\.(csv|json)$/i.test(info.name)&&!["manifest.json","schema_mapping.json"].includes(info.name.toLowerCase())&&!seen.has(info.name.toLowerCase())){info.check="Thiếu trong manifest";session.warnings.push(info.name+": thiếu trong manifest")}
+  for(const info of session.list){
+   const lk=info.name.toLowerCase();
+   if(isReplayFile(lk)){info.check="Lô replay, dùng ở bước 5";continue}
+   if(/\.(csv|json)$/i.test(info.name)&&!["manifest.json","schema_mapping.json"].includes(lk)&&!seen.has(lk)){info.check="Thiếu trong manifest";session.warnings.push(info.name+": thiếu trong manifest")}
+  }
  }
  session.valid=!session.errors.length;session.schemaStatus=session.valid?(session.warnings.length?"needs_review":"ok"):"error";
  return session;
 }
 async function stage(source,files=[]){
- busy=true;message="";staged=null;attempt=null;previewName="";render();
+ busy=true;message="";staged=null;attempt=null;previewName="";step4Result=null;unlockedStepIndex=0;replayInfo=null;replayError="";replayBatchName="";testEvidence=null;approved=false;decisionRecord=null;render();
  try{
   let entries;
-  if(source==="Đề 06")entries=Object.entries(await offlineFiles()).map(([path,text])=>({path,bytes:encoder.encode(text)}));
+  if(source==="Đề 06")entries=Object.entries(await offlineFiles()).filter(([path])=>path.toLowerCase()!=="replay_batch.csv").map(([path,text])=>({path,bytes:encoder.encode(text)}));
   else{
    if(files.reduce((a,f)=>a+f.size,0)>LIMIT)throw Error("Tổng dung lượng tệp vượt 64 MB.");
    entries=source==="ZIP"?await unzip(new Uint8Array(await files[0].arrayBuffer())):await Promise.all(files.map(async f=>({path:f.name,bytes:new Uint8Array(await f.arrayBuffer())})));
@@ -18039,7 +18245,7 @@ function ingestionPanel(){
   '<p class="ingest-dz-meta" aria-live="polite">'+stateTxt+'</p>'+
  '</section>';
  html+='<div class="actions"><button id="restore-session" '+(busy?"disabled":"")+'>Mở lại phiên đã chạy gần nhất</button></div>';
- if(!staged)return html+box("Tệp cần có",'<p class="muted">'+names.join(" · ")+'</p><p class="muted">Mỗi bảng có thể dùng CSV hoặc JSON cùng tên. JSON dùng mảng đối tượng hoặc dạng {rows: [...]}.</p>');
+ if(!staged)return html+box("Tệp cần có",'<p class="muted"><strong>8 tệp bắt buộc:</strong> '+names.join(" · ")+'</p><p class="muted">Mỗi bảng có thể dùng CSV hoặc JSON cùng tên. <strong>replay_batch.csv</strong> là tùy chọn ở Bước 1 (nếu nạp kèm sẽ giữ lại cho Bước 5; không tính vào thiếu tệp và không cảnh báo manifest).</p>');
  const a=staged, selected=a.list.find(x=>x.path===previewName);
  html+=box("Phiên nạp dữ liệu",'<p><strong>'+esc(a.id)+'</strong> · '+esc(a.source)+'</p><p class="muted">'+(a.saved?"Đã lưu riêng trong bộ nhớ trình duyệt.":"Không lưu được vào bộ nhớ trình duyệt trong môi trường này.")+'</p><div class="actions"><button id="save-folder">Lưu vào thư mục riêng trên máy</button></div>');
  html+='<p></p>'+box("Danh sách tệp đã nhận",table(["Tệp","Dòng dữ liệu","Dung lượng","Đối chiếu manifest"],a.list.map(x=>[x.path,fmt(x.count),fmt(x.size)+" B",x.check]))+
@@ -18050,7 +18256,7 @@ function ingestionPanel(){
  if(selected?.tableName&&selected.head.length)html+=mappingPanel(a,selected);
  if(a.warnings.length)html+=box("Chốt 1 · Cần xác nhận manifest",'<ul>'+a.warnings.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+(a.schemaReviewer?'<p>Đã xác nhận bởi '+esc(a.schemaReviewer)+'</p>':'<div class="actions"><label for="schema-reviewer">Người kiểm tra manifest</label><input id="schema-reviewer"><button id="confirm-schema">Xác nhận manifest</button></div>'));
  if(a.errors.length)html+='<div class="error" role="alert"><strong>Đã dừng kiểm tra đầu vào</strong><ul>'+a.errors.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+(result?'Kết quả hợp lệ trước đó vẫn khả dụng.':'')+'</div>';
- html+='<div class="actions"><button id="run-staged" class="primary" '+(busy||!a.valid||(a.warnings.length&&!a.schemaReviewer)||attempt?"disabled":"")+'>Chạy phân tích phiên này</button>'+(result?'<a class="btn" href="#kpi">Xem kết quả hợp lệ hiện có</a>':'')+'</div>';
+ html+='<div class="actions"><button id="run-staged" class="primary" '+(busy||!a.valid||(a.warnings.length&&!a.schemaReviewer)||attempt?"disabled":"")+'>Chạy phân tích phiên này</button>'+(result&&unlockedStepIndex>=1?'<a class="btn" href="#'+stepOrder[unlockedStepIndex]+'">Quay lại Bước '+(unlockedStepIndex+1)+': '+esc(steps[stepOrder[unlockedStepIndex]])+'</a>':'')+'</div>';
  return html;
 }
 async function saveFolder(){
@@ -18107,16 +18313,21 @@ $("panel").addEventListener("change",e=>{
   replayError="";
   f.text().then(txt=>{
    try{
-    csv(txt,fields,f.name);
-    fileTexts={...fileTexts,"replay_batch.csv":txt};
+    validateReplayCsv(txt,f.name);
+    const nextFiles={...fileTexts,"replay_batch.csv":txt};
+    const out=replayTwice(nextFiles,result);
+    fileTexts=nextFiles;
     if(staged?.files)staged.files={...staged.files,"replay_batch.csv":txt};
-    replayInfo=replayTwice(fileTexts,result);
+    replayBatchName=f.name+" (tải ở Bước 5)";
+    replayInfo=out;
+    syncReplayArtifacts(out);
     replayError="";
    }catch(err){
-    replayError="Tệp replay không hợp lệ ("+f.name+"): "+err.message;
+    replayError="Tệp replay không hợp lệ ("+f.name+"): "+err.message+(replayInfo?" Kết quả replay cũ vẫn được giữ nguyên.":"");
    }
+   e.target.value="";
    render();
-  }).catch(err=>{replayError="Không đọc được tệp replay: "+err.message;render()});
+  }).catch(err=>{replayError="Không đọc được tệp replay: "+err.message;e.target.value="";render()});
  }
 });
 let mergedSearchTimer=null;
@@ -18126,15 +18337,44 @@ $("panel").addEventListener("input",e=>{
   clearTimeout(mergedSearchTimer);
   mergedSearchTimer=setTimeout(()=>populateMergedTable(result),140);
  }
+ if(e.target.id==="decision-name"||e.target.id==="decision-note"){
+  syncApprovalButtons();
+ }
  if(e.target.id==="exec-statement"){
   execVerdictCustom=e.target.value;
-  if(approved||decisionRecord){approved=false;reviewer="";decisionRecord=null}
+  if(approved||decisionRecord){
+   const curName=$("decision-name")?.value??"";
+   const curNote=$("decision-note")?.value??"";
+   approved=false;reviewer="";decisionRecord=null;
+   const slot=$("approval-slot");
+   if(slot&&result){
+    const ran=Boolean(testEvidence), passCnt=ran?testEvidence.rows.filter(x=>x.pass===true).length:0, allOk=Boolean(ran&&testEvidence.allPassed);
+    slot.innerHTML='<div class="q-status-row is-review" style="margin-top:0"><div><strong>Phê duyệt cũ đã bị hủy:</strong> Nhận định đề xuất vừa được chỉnh sửa, vui lòng kiểm tra và phê duyệt lại.</div><span class="q-badge warn">Cần duyệt lại</span></div>'+approvalPanel(result,allOk,passCnt,ran);
+    if($("decision-name"))$("decision-name").value=curName;
+    if($("decision-note"))$("decision-note").value=curNote;
+    syncApprovalButtons();
+   }
+  }
  }
 });
 $("panel").addEventListener("click",async e=>{
+ const unlockBtn=e.target.closest("[data-unlock-step]");
+ if(unlockBtn){
+  e.preventDefault();
+  const targetStep=unlockBtn.dataset.unlockStep;
+  const idx=stepOrder.indexOf(targetStep);
+  if(idx>=0){
+   if(idx>=2&&!isStep2Passed(result))return;
+   unlockedStepIndex=Math.max(unlockedStepIndex,idx);
+   if(tab()===targetStep)render();
+   else location.hash=targetStep;
+  }
+  return;
+ }
  const go4=e.target.closest("[data-goto-step4]");
  if(go4){
   e.preventDefault();
+  e.stopPropagation();
   if(go4.dataset.gotoDim)dimension=go4.dataset.gotoDim;
   pendingScrollId=go4.dataset.gotoStep4;
   if(tab()==="kpi")render();
@@ -18145,7 +18385,10 @@ $("panel").addEventListener("click",async e=>{
  if(jmp){
   e.preventDefault();
   const target=$(jmp.dataset.scrollTo);
-  if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+  if(target){
+   if(target.tagName==="DETAILS")target.open=true;
+   target.scrollIntoView({behavior:"smooth",block:"start"});
+  }
   return;
  }
  const b=e.target.closest("button");if(!b)return;
@@ -18165,11 +18408,30 @@ $("panel").addEventListener("click",async e=>{
  if(b.id==="save-folder")await saveFolder();
  if(b.id==="restore-session")await restoreSession();
  if(b.dataset.download&&(b.dataset.download!=="report"||approved))download(b.dataset.download);
+ if(b.id==="use-sample-replay"&&result&&staged?.source==="Đề 06"){
+  busy=true;message="";replayError="";render();
+  try{
+   const sampleBatch=(await offlineFiles())["replay_batch.csv"];
+   validateReplayCsv(sampleBatch,"replay_batch.csv");
+   const nextFiles={...fileTexts,"replay_batch.csv":sampleBatch};
+   const out=replayTwice(nextFiles,result);
+   fileTexts=nextFiles;
+   if(staged?.files)staged.files={...staged.files,"replay_batch.csv":sampleBatch};
+   replayBatchName="replay_batch.csv (lô mẫu Đề 06)";
+   replayInfo=out;
+   syncReplayArtifacts(out);
+  }catch(e){replayError="Lỗi khi nạp lô mẫu Đề 06: "+e.message+(replayInfo?" Kết quả replay cũ vẫn được giữ nguyên.":"")}finally{busy=false;render()}
+  return;
+ }
  if(b.id==="replay"){
- if(!fileTexts?.["replay_batch.csv"]){replayError="Phiên này chưa có tệp replay_batch.csv. Hãy bấm 'Chọn replay_batch.csv' để tải tệp hợp lệ.";render();return}
- busy=true;message="";replayError="";render();
- try{replayInfo=replayTwice(fileTexts,result);
- }catch(e){replayError="Lỗi khi chạy replay: "+e.message}finally{busy=false;render()}
+  if(!fileTexts?.["replay_batch.csv"]){replayError="Chưa có lô replay. Hãy bấm 'Tải replay_batch.csv'"+(staged?.source==="Đề 06"?" hoặc 'Dùng lô mẫu Đề 06'":"")+" để nạp tệp hợp lệ.";render();return}
+  busy=true;message="";replayError="";render();
+  try{
+   validateReplayCsv(fileTexts["replay_batch.csv"],replayBatchName||"replay_batch.csv");
+   const out=replayTwice(fileTexts,result);
+   replayInfo=out;
+   syncReplayArtifacts(out);
+  }catch(e){replayError="Lỗi khi chạy replay: "+e.message+(replayInfo?" Kết quả replay cũ vẫn được giữ nguyên.":"")}finally{busy=false;render()}
  }
 });
 let decisionRecord=null,testEvidence=null;
@@ -18186,7 +18448,7 @@ async function applyMapping(){
  if(!item?.tableName)return;
  const entries=[...$("panel").querySelectorAll("[data-map-key]")].map(e=>[e.dataset.mapKey,e.value]);
  if(entries.some(([,v])=>!v)){message="Chọn cột nguồn cho từng trường trước khi lưu.";render();return}
- busy=true;message="";attempt=null;
+ busy=true;message="";attempt=null;replayInfo=null;replayError="";replayBatchName="";testEvidence=null;approved=false;decisionRecord=null;
  try{staged=await inspectSession(old.entries,old.source,{...old.manual,[item.tableName]:Object.fromEntries(entries)});staged.id=old.id;staged.saved=await persist(staged)}
  catch(e){message=e.message}
  finally{busy=false;render()}
@@ -18201,74 +18463,179 @@ function recordDecision(ok){
  decisionRecord={status:ok?"approved":"adjustment_requested",name:who,note,at:now.toISOString(),atLocal:now.toLocaleString("vi-VN"),verdict:execVerdictCustom};
  message="";render();
 }
+function syncApprovalButtons(){
+ const nameEl=$("decision-name"), noteEl=$("decision-note"), approveBtn=$("approve-report"), adjustBtn=$("adjust-report"), hintEl=$("decision-hint");
+ if(!nameEl||!noteEl||!approveBtn||!adjustBtn)return;
+ const hasName=nameEl.value.trim().length>0;
+ const hasNote=noteEl.value.trim().length>0;
+ const testsOk=approveBtn.dataset.testsOk==="1"&&Boolean(testEvidence?.allPassed);
+ approveBtn.disabled=!(testsOk&&hasName);
+ adjustBtn.disabled=!(hasName&&hasNote);
+ if(hintEl){
+  if(!hasName)hintEl.textContent="Nhập tên người duyệt để mở nút Phê duyệt; cần thêm ghi chú để mở nút Yêu cầu sửa.";
+  else if(!hasNote)hintEl.textContent=testsOk?"Đã đủ điều kiện Phê duyệt. Cần nhập thêm ghi chú nếu muốn bấm Yêu cầu sửa.":"Cần đạt 8/8 test ở Bước 5 để Phê duyệt; nhập thêm ghi chú nếu muốn bấm Yêu cầu sửa.";
+  else hintEl.textContent=testsOk?"Đã đủ điều kiện để Phê duyệt hoặc Yêu cầu sửa.":"Đã đủ điều kiện Yêu cầu sửa (nút Phê duyệt mở sau khi đạt 8/8 test ở Bước 5).";
+ }
+}
 function approvalPanel(r,allTestsPassed,passCnt,ran){
  const status=decisionRecord?.status==="adjustment_requested"?"Yêu cầu điều chỉnh":approved?"Đã phê duyệt":"Chờ phê duyệt";
+ const initName=decisionRecord?.name||"";
+ const initNote=decisionRecord?.note||"";
+ const hasName=initName.trim().length>0;
+ const hasNote=initNote.trim().length>0;
+ const canApprove=Boolean(allTestsPassed&&hasName);
+ const canAdjust=Boolean(hasName&&hasNote);
+ const hintText=!hasName
+  ? "Nhập tên người duyệt để mở nút Phê duyệt; cần thêm ghi chú để mở nút Yêu cầu sửa."
+  : !hasNote
+   ? (allTestsPassed?"Đã đủ điều kiện Phê duyệt. Cần nhập thêm ghi chú nếu muốn bấm Yêu cầu sửa.":"Cần đạt 8/8 test ở Bước 5 để Phê duyệt; nhập thêm ghi chú nếu muốn bấm Yêu cầu sửa.")
+   : (allTestsPassed?"Đã đủ điều kiện để Phê duyệt hoặc Yêu cầu sửa.":"Đã đủ điều kiện Yêu cầu sửa (nút Phê duyệt mở sau khi đạt 8/8 test ở Bước 5).");
  const lockMsg=!allTestsPassed
-  ? '<div class="error" role="alert"><strong>Khóa nút phê duyệt:</strong> '+(ran?'Mới đạt '+passCnt+'/8 test (có test chưa đạt). ':'Chưa chạy bộ kiểm thử ở Bước 5. ')+'Vui lòng hoàn thành đủ 8/8 test đạt tại <a href="#tests" style="text-decoration:underline;font-weight:700">Bước 5: Kiểm thử</a> trước khi phê duyệt.</div>'
-  : '<div class="q-status-row" style="margin-top:0"><div><strong>Kiểm thử Bước 5:</strong> Đạt đủ <strong>8/8 test</strong>. Có thể phê duyệt và xuất gói ZIP phát hành.</div><span class="q-badge">8/8 ĐẠT</span></div>';
+  ? '<div class="error" role="alert"><strong>Khóa nút phê duyệt:</strong> '+(ran?'Mới đạt '+passCnt+'/8 test (còn test chưa chạy hoặc chưa đạt). ':'Chưa chạy bộ kiểm thử ở Bước 5. ')+'Vui lòng hoàn thành đủ 8/8 test đạt tại <a href="#tests" style="text-decoration:underline;font-weight:700">Bước 5: Kiểm thử</a> trước khi phê duyệt.</div>'
+  : '<div class="q-status-row" style="margin-top:0"><div><strong>Kiểm thử Bước 5:</strong> Đạt đủ <strong>8/8 test</strong>. Nhập tên người duyệt để phê duyệt và xuất gói ZIP phát hành.</div><span class="q-badge">8/8 ĐẠT</span></div>';
  const decBanner=decisionRecord
   ? '<div class="q-note" style="margin:0 0 12px"><strong>'+esc(status)+'</strong> · Người duyệt: <strong>'+esc(decisionRecord.name)+'</strong> · Thời điểm: <strong>'+esc(decisionRecord.atLocal||decisionRecord.at)+'</strong>'+(decisionRecord.note?' · Ghi chú: '+esc(decisionRecord.note):'')+'</div>'
   : '';
  return box("6. Trạng thái kiểm thử, Phê duyệt và Tải gói ZIP",
   lockMsg+decBanner+
-  '<label for="decision-name"><strong>Tên người có thẩm quyền</strong></label><p style="margin:6px 0 10px"><input id="decision-name" style="width:min(100%,380px)" placeholder="VD: Nguyễn Minh Anh (Tài chính / Ban Giám đốc)" value="'+esc(decisionRecord?.name||"")+'"></p>'+
-  '<label for="decision-note"><strong>Ghi chú phê duyệt hoặc nội dung yêu cầu chỉnh sửa</strong></label><textarea id="decision-note" rows="2" style="margin-top:6px" placeholder="Nhập ghi chú xác nhận hoặc yêu cầu điều chỉnh...">' + esc(decisionRecord?.note||"") + '</textarea>'+
+  '<label for="decision-name"><strong>Tên người duyệt</strong> <span class="muted">(bắt buộc)</span></label><p style="margin:6px 0 10px"><input id="decision-name" style="width:min(100%,380px)" placeholder="VD: Nguyễn Minh Anh (Tài chính / Ban Giám đốc)" value="'+esc(initName)+'"></p>'+
+  '<label for="decision-note"><strong>Ghi chú phê duyệt hoặc lý do yêu cầu sửa</strong> <span class="muted">(bắt buộc khi Yêu cầu sửa)</span></label><textarea id="decision-note" rows="2" style="margin-top:6px" placeholder="Nhập ghi chú xác nhận hoặc nội dung yêu cầu điều chỉnh...">' + esc(initNote) + '</textarea>'+
+  '<p id="decision-hint" class="muted" style="margin:6px 0 0;font-size:12.5px" aria-live="polite">'+esc(hintText)+'</p>'+
   '<div class="actions">'+
-   '<button id="approve-report" class="primary" '+(allTestsPassed?"":"disabled")+'>Phê duyệt báo cáo</button>'+
-   '<button id="adjust-report">Yêu cầu sửa</button>'+
+   '<button id="approve-report" class="primary" data-tests-ok="'+(allTestsPassed?1:0)+'" '+(canApprove?"":"disabled")+'>Phê duyệt</button>'+
+   '<button id="adjust-report" '+(canAdjust?"":"disabled")+'>Yêu cầu sửa</button>'+
    '<button id="download-package" '+(approved&&allTestsPassed?"":"disabled")+'>Tải ZIP phát hành (report.md, CSV, biểu đồ, nhật ký)</button>'+
    '<a class="btn" href="#tests">← Về Bước 5: Kiểm thử</a>'+
   '</div>');
 }
+function validateReplayCsv(text,fileName){
+ if(!text||!text.trim())throw Error("tệp trống.");
+ const parsed=parseRows(text);
+ const missingCols=fields.filter(k=>!parsed.head.includes(k));
+ if(missingCols.length)throw Error("thiếu cột bắt buộc: "+missingCols.join(", "));
+ if(!parsed.rows.length)throw Error("không có dòng dữ liệu nào sau tiêu đề.");
+ return parsed;
+}
+function syncReplayArtifacts(out){
+ if(!out||out.length<2)return;
+ // Thời gian đo một lần, dùng chung cho thẻ replay và mục 4 "Thời gian chạy cùng dữ liệu"
+ timings=[
+  {run:1,ms:out[0].ms,matched:null},
+  {run:2,ms:out[1].ms,matched:Boolean(out[1].passed)}
+ ];
+ // Đồng bộ kết quả với test "Nạp lại" trong Bảng đối soát 8 test
+ if(testEvidence?.rows){
+  const idx=testEvidence.rows.findIndex(x=>x.test==="Nạp lại");
+  if(idx>=0){
+   const r1=out[0], r2=out[1];
+   const conflicts=r1.conflictAdded+r2.conflictAdded;
+   const pass=Boolean(r1.passed&&r2.passed&&r2.added===0&&r2.n===r1.n&&r2.revenue===r1.revenue&&conflicts===0);
+   testEvidence.rows[idx]={
+    ...testEvidence.rows[idx],
+    actual:"Lượt 1: +"+fmt(r1.added)+" khóa ("+fmt(r1.dupAdded)+" dư); Lượt 2: +"+fmt(r2.added)+" khóa ("+fmt(r2.dupAdded)+" dư), tổng "+fmt(r2.n)+" khóa"+(conflicts>0?" · "+fmt(conflicts)+" xung đột (Cần người kiểm tra)":""),
+    pass
+   };
+   testEvidence.allPassed=testEvidence.rows.every(x=>x.pass===true)&&testEvidence.indep.every(x=>x.passed);
+   if(!testEvidence.allPassed){approved=false;decisionRecord=null}
+  }
+ }
+}
 function replayTwice(files,baseline){
  const batch=files["replay_batch.csv"];
  if(!batch)return null;
+ const parsed=validateReplayCsv(batch,"replay_batch.csv");
+ const received=parsed.rows.length;
  const keys=new Set(baseline.clean.map(x=>x.record_id)), out=[];
  let prevDupTotal=baseline.dup.length;
- for(const [i,input] of [batch,batch.trimEnd()+"\n"+batch.split(/\r?\n/).slice(1).join("\n")].entries()){
-  const start=performance.now(),r=run({...files,"replay_batch.csv":input},true),next=new Set(r.clean.map(x=>x.record_id));
+ let prevQuarTotal=baseline.quarantine.length;
+ let prevConflictTotal=baseline.quality.conflicts.length;
+ const batchBody=batch.trimEnd().split(/\r?\n/).slice(1).join("\n");
+ for(const [i,input] of [batch,batch.trimEnd()+"\n"+batchBody].entries()){
+  const beforeKeys=keys.size;
+  const start=performance.now();
+  const r=run({...files,"replay_batch.csv":input},true);
+  const elapsedMs=Number((performance.now()-start).toFixed(1));
+  const next=new Set(r.clean.map(x=>x.record_id));
   const added=[...next].filter(k=>!keys.has(k)).length;
   const dupAdded=r.dup.length-prevDupTotal;
+  const quarAdded=r.quarantine.length-prevQuarTotal;
+  const conflictAdded=r.quality.conflicts.length-prevConflictTotal;
   prevDupTotal=r.dup.length;
-  const same=i===0||next.size===keys.size&&added===0&&r.revenue===out[0].revenue;
-  out.push({n:next.size,added,dupAdded,revenue:r.revenue,ms:Math.round(performance.now()-start),passed:same&&next.size===r.clean.length});
+  prevQuarTotal=r.quarantine.length;
+  prevConflictTotal=r.quality.conflicts.length;
+  const same=i===0||(next.size===keys.size&&added===0&&r.revenue===out[0].revenue);
+  const passed=same&&next.size===r.clean.length&&conflictAdded===0;
+  out.push({received,beforeKeys,n:next.size,added,dupAdded,quarAdded,conflictAdded,revenue:r.revenue,ms:elapsedMs,passed});
   for(const k of next)keys.add(k);
  }
  return out;
 }
 function computeIndependentKpis(r){
+ const pct4=v=>v==null?"NA":(v*100).toLocaleString("vi-VN",{minimumFractionDigits:4,maximumFractionDigits:4})+"%";
  const done=r.clean.filter(x=>x.status==="COMPLETED");
+ // Engine độc lập (tính trực tiếp từ bảng giao dịch sạch, không qua tổng hợp r.monthly)
  const indepRev=sum(done,x=>Math.floor(x.quantity*x.unit_price*(1-x.discount_rate)+.5+1e-7));
  const indepCost=sum(done,x=>x.quantity*x.unit_cost);
  const indepProf=indepRev-indepCost;
- const mainRev=sum(r.monthly,x=>x.revenue);
- const mainProf=sum(r.monthly,x=>x.profit);
+ const indepGm=ratio(indepProf,indepRev);
+ const indepEx=ratio(done.filter(x=>x.has_exchange_request).length,done.length);
  const allTargetsPresent=r.monthly.every(x=>r.targets.has(x.month+"|"+x.store_id));
  const indepTarget=allTargetsPresent?sum(r.monthly,x=>num(r.targets.get(x.month+"|"+x.store_id).revenue_target)):null;
+ const indepAtt=ratio(indepRev,indepTarget);
+
+ // Phần tính chính (từ r.monthly đã tổng hợp tháng–cửa hàng)
+ const mainRev=sum(r.monthly,x=>x.revenue);
+ const mainProf=sum(r.monthly,x=>x.profit);
+ const mainN=sum(r.monthly,x=>x.n);
+ const mainGm=ratio(mainProf,mainRev);
  const mainTarget=r.monthly.every(x=>x.target!==null)?sum(r.monthly,x=>x.target):null;
- const mainAtt=ratio(mainRev,mainTarget), indepAtt=ratio(indepRev,indepTarget);
- const diffRev=indepRev-mainRev, diffProf=indepProf-mainProf;
- const diffAtt=(mainAtt!=null&&indepAtt!=null)?(indepAtt-mainAtt):null;
+ const mainAtt=ratio(mainRev,mainTarget);
+ const mainEx=ratio(sum(r.monthly,x=>x.ex),mainN);
+
+ const diffRev=Math.abs(indepRev-mainRev);
+ const diffProf=Math.abs(indepProf-mainProf);
+ const diffGm=(mainGm!=null&&indepGm!=null)?Math.abs(indepGm-mainGm):null;
+ const diffAtt=(mainAtt!=null&&indepAtt!=null)?Math.abs(indepAtt-mainAtt):null;
+ const diffEx=(mainEx!=null&&indepEx!=null)?Math.abs(indepEx-mainEx):null;
+
  return [
-  {kpi:"Doanh thu",mainText:money(mainRev),indepText:money(indepRev),diffText:signedMoney(diffRev),passed:diffRev===0},
-  {kpi:"Lợi nhuận gộp",mainText:money(mainProf),indepText:money(indepProf),diffText:signedMoney(diffProf),passed:Math.abs(diffProf)<1e-6},
-  {kpi:"Hoàn thành chỉ tiêu",mainText:fmtPctOrNA(mainAtt),indepText:fmtPctOrNA(indepAtt),diffText:diffAtt!=null?fmtPP(diffAtt):"NA",passed:(mainAtt==null&&indepAtt==null)||(diffAtt!=null&&Math.abs(diffAtt)<1e-9)}
+  {kpi:"1. Doanh thu thuần (Net Rev)",formula:"Σ ROUND_HALF_UP(Q × P × (1 − D))",mainText:money(mainRev),indepText:money(indepRev),diffText:diffRev.toFixed(2).replace(".",",")+"\u00A0₫",absDiff:diffRev,passed:diffRev<1e-6,special:false},
+  {kpi:"2. Lợi nhuận gộp (Gross Profit)",formula:"Σ (Doanh thu − Q × unit_cost)",mainText:money(mainProf),indepText:money(indepProf),diffText:diffProf.toFixed(2).replace(".",",")+"\u00A0₫",absDiff:diffProf,passed:diffProf<1e-6,special:false},
+  {kpi:"3. Biên lợi nhuận gộp (GM)",formula:"Lợi nhuận gộp / Doanh thu thuần",mainText:pct4(mainGm),indepText:pct4(indepGm),diffText:diffGm!=null?diffGm.toFixed(6):"NA",absDiff:diffGm??0,passed:(mainGm==null&&indepGm==null)||(diffGm!=null&&diffGm<1e-6),special:false},
+  {kpi:"4. Hoàn thành chỉ tiêu (Target)",formula:"Doanh thu / Σ revenue_target (tháng–cửa hàng)",mainText:pct4(mainAtt),indepText:pct4(indepAtt),diffText:diffAtt!=null?diffAtt.toFixed(6):"NA",absDiff:diffAtt??0,passed:(mainAtt==null&&indepAtt==null)||(diffAtt!=null&&diffAtt<1e-6),special:false},
+  {kpi:"5. Tỷ lệ đề nghị đổi hàng (KPI riêng)",formula:"Đơn có ≥ 1 EXCHANGE_REQUEST / Tổng COMPLETED",mainText:pct4(mainEx),indepText:pct4(indepEx),diffText:diffEx!=null?diffEx.toFixed(6):"NA",absDiff:diffEx??0,passed:(mainEx==null&&indepEx==null)||(diffEx!=null&&diffEx<1e-6),special:true}
  ];
 }
 async function runEvidence(){
  busy=true;message="";replayError="";render();
  try{
   await new Promise(resolve=>setTimeout(resolve,25));
-  const r=result,files=staged.files,start=performance.now(),repeat=orchestrate(files,r.runId,r.reviewer);
-  timings=[timings[0],{run:2,ms:performance.now()-start,matched:repeat.status==="ok"&&repeat.r.delta===r.delta&&repeat.r.revenue===r.revenue&&repeat.r.clean.length===r.clean.length}];
-  replayInfo=replayTwice(files,r);
+  const r=result;
+  let files={...(fileTexts||staged.files)};
+  if(!files["replay_batch.csv"]&&staged?.source==="Đề 06"){
+   const sampleBatch=(await offlineFiles())["replay_batch.csv"];
+   if(sampleBatch){
+    files={...files,"replay_batch.csv":sampleBatch};
+    fileTexts=files;
+    if(staged?.files)staged.files={...staged.files,"replay_batch.csv":sampleBatch};
+    replayBatchName="replay_batch.csv (lô mẫu Đề 06)";
+   }
+  }
+  if(files["replay_batch.csv"]){
+   replayInfo=replayTwice(files,r);
+   timings=[{run:1,ms:replayInfo[0].ms,matched:null},{run:2,ms:replayInfo[1].ms,matched:Boolean(replayInfo[1].passed)}];
+  }else{
+   replayInfo=null;
+   const start=performance.now(),repeat=orchestrate(files,r.runId,r.reviewer);
+   timings=[timings[0],{run:2,ms:Number((performance.now()-start).toFixed(1)),matched:repeat.status==="ok"&&repeat.r.delta===r.delta&&repeat.r.revenue===r.revenue&&repeat.r.clean.length===r.clean.length}];
+  }
   const indep=computeIndependentKpis(r);
   const rows=[],add=(test,input,expected,actual,pass)=>rows.push({test,input,expected,actual,pass});
   // 1. Thiếu cột (ghi rõ lỗi gì và kết quả cũ còn nguyên)
   const altered=staged.entries.map(e=>{if(!e.path.endsWith("source_A.csv"))return e;const parsed=parseRows(decoder.decode(e.bytes)),index=parsed.head.indexOf(staged.mapping["source_A.csv"].record_id);if(index<0)return e;parsed.head.splice(index,1);for(const row of parsed.rows)row.splice(index,1);return {...e,bytes:encoder.encode(makeCsv(parsed.head,parsed.rows))}});
   const missing=altered.some((e,i)=>e!==staged.entries[i])?await inspectSession(altered,staged.source,staged.manual):null;
   const errDetail=missing?.errors?.[0]||"không phát sinh lỗi";
-  add("Thiếu cột","Bỏ record_id khỏi bản sao source_A.csv","Chốt 1 error rõ tên cột thiếu; kết quả cũ giữ nguyên",missing?("Báo lỗi: "+errDetail+" ("+missing.schemaStatus+"); "+(result===r?"kết quả cũ còn nguyên ("+fmt(result.clean.length)+" dòng)":"mất kết quả cũ")):"Không có mẫu CSV thích hợp",missing?missing.schemaStatus==="error"&&result===r:false);
+  add("Thiếu cột","Bỏ record_id ở source_A.csv","Báo lỗi thiếu cột; giữ nguyên kết quả cũ",missing?("Lỗi thiếu record_id (source_A.csv); "+(result===r?"giữ nguyên "+fmt(result.clean.length)+" dòng cũ":"mất kết quả cũ")):"Không có mẫu CSV",missing?missing.schemaStatus==="error"&&result===r:false);
   // 2. Chuẩn hóa
   const parsed=date("31/10/2025"), norm=upper(" web ".trim());
   add("Chuẩn hóa","31/10/2025, ' web ', '1,000'","2025-10-31, WEB, 1.000",parsed+", "+norm+", "+fmt(num("1,000")),parsed==="2025-10-31"&&norm==="WEB"&&num("1,000")===1000);
@@ -18284,9 +18651,15 @@ async function runEvidence(){
   add("Nối bảng","Nối danh mục và events tổng hợp theo record_id","Số giao dịch và doanh thu trước/sau nối lệch 0",fmt(r.quality.afterJoinCount)+" dòng · "+money(r.quality.afterJoinRevenue)+" (lệch "+fmt(r.quality.diffJoinCount)+" dòng, "+money(r.quality.diffJoinRevenue)+")",r.quality.beforeJoinCount===r.quality.afterJoinCount&&r.quality.beforeJoinRevenue===r.quality.afterJoinRevenue);
   // 7. KPI
   const half=roundedRevenue(1,"10.5","0");
-  add("KPI","Fixture 10,5 VNĐ + kiểm độc lập 3 KPI & Q3/Q4","11 VNĐ; 3/3 KPI toàn kỳ & Q3/Q4 khớp",half+" VNĐ; "+indep.filter(x=>x.passed).length+"/3 KPI độc lập & "+r.validation.filter(x=>x.passed).length+"/2 quý khớp",half===11&&indep.every(x=>x.passed)&&r.validation.every(x=>x.passed));
+  add("KPI","Fixture 10,5 VNĐ + kiểm độc lập 5 KPI & Q3/Q4","11 VNĐ; 5/5 KPI toàn kỳ & Q3/Q4 khớp",half+" VNĐ; "+indep.filter(x=>x.passed).length+"/"+indep.length+" KPI độc lập & "+r.validation.filter(x=>x.passed).length+"/2 quý khớp",half===11&&indep.every(x=>x.passed)&&r.validation.every(x=>x.passed));
   // 8. Nạp lại
-  add("Nạp lại","Nạp cùng lô replay_batch.csv 2 lần liên tiếp","Lượt 2 thêm 0 khóa mới, tổng khóa & doanh thu khớp lượt 1",replayInfo?("Lượt 1: +"+fmt(replayInfo[0].added)+" khóa ("+fmt(replayInfo[0].dupAdded)+" dư); Lượt 2: +"+fmt(replayInfo[1].added)+" khóa ("+fmt(replayInfo[1].dupAdded)+" dư), tổng "+fmt(replayInfo[1].n)+" khóa"):"Chưa có tệp replay_batch.csv",replayInfo?replayInfo.every(x=>x.passed):false);
+  if(replayInfo){
+   const conflicts=replayInfo[0].conflictAdded+replayInfo[1].conflictAdded;
+   const repOk=Boolean(replayInfo[0].passed&&replayInfo[1].passed&&replayInfo[1].added===0&&replayInfo[1].n===replayInfo[0].n&&replayInfo[1].revenue===replayInfo[0].revenue&&conflicts===0);
+   add("Nạp lại","Nạp cùng lô replay_batch.csv 2 lần liên tiếp","Lượt 2 thêm 0 khóa mới, tổng khóa & doanh thu khớp lượt 1","Lượt 1: +"+fmt(replayInfo[0].added)+" khóa ("+fmt(replayInfo[0].dupAdded)+" dư); Lượt 2: +"+fmt(replayInfo[1].added)+" khóa ("+fmt(replayInfo[1].dupAdded)+" dư), tổng "+fmt(replayInfo[1].n)+" khóa"+(conflicts>0?" · "+fmt(conflicts)+" xung đột (Cần người kiểm tra)":""),repOk);
+  }else{
+   add("Nạp lại","Nạp cùng lô replay_batch.csv 2 lần liên tiếp","Lượt 2 thêm 0 khóa mới, tổng khóa & doanh thu khớp lượt 1","Chưa chạy, cần lô replay",null);
+  }
 
   const allPassed=rows.every(x=>x.pass===true)&&indep.every(x=>x.passed);
   if(!allPassed){approved=false;decisionRecord=null}
