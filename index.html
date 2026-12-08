@@ -16989,12 +16989,7 @@ function qualityPanel(r){
  // Mục Xem trước dữ liệu hợp nhất (đặt ngay trên các nút tải ở Bước 2!)
  html+='<div class="q-section-gap"></div>'+box("Xem trước dữ liệu hợp nhất",
   (!ok?'<div class="error" role="alert"><strong>ERROR — Đối soát bị lệch:</strong> Số giao dịch hoặc doanh thu trước/sau nối không khớp. Hệ thống đã chặn chuyển sang Bước 3.</div>':'')+
-  '<h4 style="margin:0 0 8px">Đối soát số giao dịch & doanh thu trước / sau nối</h4>'+
-  table(["Chỉ tiêu đối soát","Trước nối","Sau nối","Chênh lệch","Kết quả"],[
-   ["Số giao dịch",fmt(q.beforeJoinCount),fmt(q.afterJoinCount),fmt(q.diffJoinCount),q.diffJoinCount===0?"✓ Khớp":"✗ Lệch (ERROR)"],
-   ["Tổng doanh thu",money(q.beforeJoinRevenue),money(q.afterJoinRevenue),money(q.diffJoinRevenue),q.diffJoinRevenue===0?"✓ Khớp":"✗ Lệch (ERROR)"]
-  ])+
-  '<div class="merged-stats">'+
+  '<div class="merged-stats" style="margin-top:0">'+
    '<div class="merged-stat"><span>Khớp khóa units.csv</span><strong>'+fmt(q.matchedUnits)+' / '+fmt(r.clean.length)+'</strong></div>'+
    '<div class="merged-stat"><span>Khớp khóa items.csv</span><strong>'+fmt(q.matchedItems)+' / '+fmt(r.clean.length)+'</strong></div>'+
    '<div class="merged-stat"><span>Khớp khóa parties.csv</span><strong>'+fmt(q.matchedParties)+' / '+fmt(r.clean.length)+'</strong></div>'+
